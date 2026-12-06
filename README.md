@@ -3,3 +3,4 @@
 ## Table of Contents
 - [Literals](docs/Literals.md)
 - [Declarations](Declarations.md)
+- [Primitives](Primitives.md)
