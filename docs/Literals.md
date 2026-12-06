@@ -54,3 +54,11 @@ let age :: 42
 let interpolatedString :: @s"$name is $age years old" // "John is 42 years old"
 let interpolatedString :: @s"$name will be ${age + 1} years old next year" // "John will be 43 years old next year", full expressions can be interpolated using {}
 ```
+## Zero-sized Types
+### Nothing
+the `nothing` type is a zero-sized type with only one valid instance: `()`. This is useful for functions that don't return anything. This is the same as "unit types" in [Rust](https://rust-lang.org/) and [Scala](https://scala-lang.org/).
+```
+let a : nothing : ()
+```
+### Never
+the `never` type is a zero-sized type with no valid instances. This is useful for procedures that never return. For example a procedure that runs in an infinite loop and only returns if an error occurs can have type `Result[never, Error]`.
