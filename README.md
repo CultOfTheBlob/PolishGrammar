@@ -2,3 +2,4 @@
 
 ## Table of Contents
 - [Literals](docs/Literals.md)
+- [Declarations](Declarations.md)
