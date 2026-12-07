@@ -4,3 +4,4 @@
 - [Literals](docs/Literals.md)
 - [Declarations](docs/Declarations.md)
 - [Primitives](docs/Primitives.md)
+- [ADTs](docs/ADTs.md)
