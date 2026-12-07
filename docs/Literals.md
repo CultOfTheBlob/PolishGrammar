@@ -18,7 +18,20 @@ let oneF32 : f32 : 0h3f80_0000
 let oneF64 : f64 : 0h3ff0_0000_0000_0000
 let inf    : f32 : 0h7f80_0000
 ```
-This is very similar to number literals in [Odin](https://odin-lang.org/)
+This is very similar to numerical literals in [Odin](https://odin-lang.org/)
+
+The type of numerical literals can also be specified like this:
+```
+let x := 16i // int
+let x := 16i64 // i64
+
+let x := 16u // uint
+let x := 16u8 // u8
+
+let x := 16f32 // f32
+
+// note this does not work with complex numbers
+```
 ## Strings
 String literals are enclosed in double quotes and character literals in single quotes. Special characters are escaped with a backslash `\`.
 ```
@@ -30,21 +43,13 @@ Raw strings are denoted with the `@r` string macro.
 ```
 let path :: @r"C:\Windows\notepad.exe"
 ```
-Multiline strings can be denoted with the `@m` string macro.
+All strings can span multiple lines.
 ```
-let multilineString :: @m"
+let multilineString :: "
 	line one
 	line two
 		line three
 	" // Every non-blank line must start with the same indentation as the closing delimiter, otherwise it is a compile time error.
-```
-String macros can be chained similar to other macros.
-```
-let MultilineRawString :: @[m r]"
-	this is a
-	multiline raw string
-	C:\Windows\notepad.exe
-	"
 ```
 ### String Interpolation
 String interpolation can be done with the `@s` string macro.
