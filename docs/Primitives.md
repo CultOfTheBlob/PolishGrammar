@@ -17,9 +17,6 @@ f16, f32, f64
 // complex numbers
 complex32, complex64, complex128
 
-// quaternion numbers
-quaternion32, quaternion64, quaternion128
-
 // Unicode code point
 glyph // a signed 32-bit integer
 	  // is a distinct type from `i32`
