@@ -28,6 +28,12 @@ let a: u8 = 255
 let b: u8 = a + 1 // 255 
 let b: Maybe[u8] = a +? 1 // None 
 ```
+Similar to checked operators, wrapping operators can be achieved with a `!` suffix:
+```
+let a: u8 = 255
+let b: u8 = a +! 1 // 0
+```
+for these two to work on types or objects they must implement or extend both the `Max` and `Min` traits.
 ## Comparison Operators
 ```
 ==    equal
