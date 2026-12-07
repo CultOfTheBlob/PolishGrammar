@@ -77,6 +77,19 @@ let color := Rgba { x = 255, y = 255, z = 255, w = 255 }
 let color := Rgba { 0 = 255, 1 = 255, 2 = 255, 3 = 255 }
 ```
 Note that in the previous examples `Vector4` and `Rgba` are not equivalent types, however they can both be treated as a generic `[4]f32` if needed.
+
+Product types can also be multi-dimensional.
+```
+let Matrix :: type [3, 3]f32
+
+let matrix := Matrix {
+	{ 1, 2, 3 },
+	{ 4, 5, 6 },
+	{ 7, 8, 9 },
+}
+
+let a := matrix.2.3 // 6
+```
 ## Sum Types
 Sum types are similar to enums in other programming languages like [Odin](https://odin-lang.org/), however they can also store actual types like the enums in [Rust](https://rust-lang.org/). a sum type can be created using the `sum` keyword.
 ```
