@@ -5,4 +5,5 @@
 - [Declarations](docs/Declarations.md)
 - [Primitives](docs/Primitives.md)
 - [Operators](docs/Operators.md)
+- [Type Conversion](Type%20Conversion.md)
 - [ADTs](docs/ADTs.md)
