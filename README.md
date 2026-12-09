@@ -7,3 +7,4 @@
 - [Operators](docs/Operators.md)
 - [Type Conversion](Type%20Conversion.md)
 - [ADTs](docs/ADTs.md)
+- [Procedures](docs/Procedures.md)
