@@ -36,7 +36,7 @@ let a := doMath (x = 4) (y = 12)
 ## Optional Parameters
 parameters of a procedure can have default values, making them optional at the call site.
 ```
-proc maybeDouble(x: int, y: int, double: bool = false): int -> if double (x + y) * 2 else x + y
+proc maybeDouble(x: int, y: int, double: bool = false): int -> if double then (x + y) * 2 else x + y
 // note that the type of optional arguments cannot be inferred, this is to insure readability
 
 let a := maybeDouble 4 12 // 16
