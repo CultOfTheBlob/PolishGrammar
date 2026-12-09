@@ -6,6 +6,7 @@
 - [Primitives](docs/Primitives.md)
 - [Operators](docs/Operators.md)
 - [Type Conversion](Type%20Conversion.md)
+- [Control Flow](docs/Control%20Flow.md)
 - [ADTs](docs/ADTs.md)
 - [Procedures](docs/Procedures.md)
 - [Objects](docs/Objects.md)
