@@ -45,9 +45,9 @@ let aButDoubled := maybeDouble 4 12 true // 32
 ## Mutable Parameters
 Procedure parameters, just like [let bindings](Declarations.md), are immutable by default. A mutable parameter must be denoted explicitly with the `mut` keyword.
 ```
-proc double(mut x: int): unit -> x *= 2
-// note that a procedure that expressions like the body of this procedure return `unit`
-// `unit` is similar to the `void` keyword in other languages, except that unit is an actual type
+proc double(mut x: int): nothing -> x *= 2
+// note that expressions like the body of this procedure return `nothing`
+// `nothing` is similar to the `void` keyword in other languages, except that `nothing` is an actual type
 
 let mut x := 8
 double(x)
@@ -56,7 +56,7 @@ x == 16 // true
 // if double had multiple parameters they would be comma seperated, and their names could also be given explicitly
 // for example:
 
-proc mutableAdd(mut x: int, mut y: int): unit -> x = x + y
+proc mutableAdd(mut x: int, mut y: int): nothing -> x = x + y
 
 let mut x := 8
 mutableAdd(x, y = 8)
@@ -65,14 +65,14 @@ x == 16 // true
 ## Side Effects
 Procedures that cause side effects, such as IO operations, must explicitly mention that in their signature. This is achieved using context parameters, these are parameters that are not explicitly given to a procedure but must be contextually available at its call site. To make this more clear, here's the signature for the `println` procedure:
 ```
-proc println[T <: ToString](arg: T)(using IO): unit -> //---
+proc println[T <: ToString](arg: T)(using IO): nothing -> //---
 // println requires that an instance of IO is available in the context of its call site
 // this means that the below code is invalid:
 
-proc myPrint(s: String): unit -> println(s)
+proc myPrint(s: String): nothing -> println(s)
 // this results in a compile time error because there is no given instance of IO in this procedures scope
 // to solve this we can modify its signature to this
-proc myPrint(s: String)(using IO): unit -> println(s)
+proc myPrint(s: String)(using IO): nothing -> println(s)
 // now this compiles
 ```
 Some other context parameters that are used to control side effects throughout the standard library are:
@@ -97,7 +97,7 @@ proc doSomethingReallyComplicated(a: int, bs: ..int, c: int, ds: ..int): int -> 
 let x := doSomethingReallyComplicated (0) (1, 2, 3) (4) (5, 6, 7)
 
 // if this procedure also produces side effects:
-proc doSomethingEvenMoreComplicated(a: int, bs: ..int, c: int, ds: ..int)(using IO): unit -> //---
+proc doSomethingEvenMoreComplicated(a: int, bs: ..int, c: int, ds: ..int)(using IO): nothing -> //---
 // it can be called like so:
 
 doSomethingEvenMoreComplicated(0, (1, 2, 3), 4, (5, 6, 7))
@@ -158,7 +158,7 @@ vec // Vector3 { 2, 4, 6 }
 Polish supports special characters in procedure names, for example `+` is actually a procedure with a signature like this:
 ```
 // this procedure is part of the `Add` trait
-proc +[T](self, rhs: T): unit
+proc +[T](self, rhs: T): nothing
 
 // which means this is just calling the add procedure of `a` on `b`
 a + b
@@ -167,9 +167,9 @@ It is important to note that procedures with special names like this **cannot** 
 ## Main Procedure
 The main procedure is the entry point of the program, it gives you access to the one and only instances of the above side effect parameters. The main procedure must be denoted with the `@main` attribute like so: 
 ```
-@main proc main(): unit -> //---
+@main proc main(): nothing -> //---
 // the name of this prcedure must be "main"
 // note that here the @main attribute hides the context parameters of this procedure
 // if explicitly written out its signature would look like this
-@main proc main()(using IO, Fs, Alloc, Thread, Async): unit -> //---
+@main proc main()(using IO, Fs, Alloc, Thread, Async): nothing -> //---
 ```
