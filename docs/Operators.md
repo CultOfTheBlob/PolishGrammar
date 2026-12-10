@@ -8,12 +8,12 @@
 ```
 ### Binary
 ```
-+     sum                    integers, floats, complex numbers, any type or object that implements or extends `Sum`
--     subtraction            integers, floats, complex numbers, any type or object that implements or extends `Sub`
-*     multiplication         integers, floats, complex numbers, any type or object that implements or extends `Mul`
-/     division               integers, floats, complex numbers, any type or object that implements or extends `Div`
-%     modulo (truncated)     integers, any type or object that implements or extends `Mod`
-%%    remainder (floored)    integers, any type or object that implements or extends `Rem`
++     sum                    integers, floats, complex numbers, any type that implements `Sum`
+-     subtraction            integers, floats, complex numbers, any type that implements `Sub`
+*     multiplication         integers, floats, complex numbers, any type that implements `Mul`
+/     division               integers, floats, complex numbers, any type that implements `Div`
+%     modulo (truncated)     integers, any type that implements `Mod`
+%%    remainder (floored)    integers, any type that implements `Rem`
 
 |     bitwise or             integers
 ~     bitwise xor            integers
@@ -33,7 +33,7 @@ Similar to checked operators, wrapping operators can be achieved with a `!` suff
 let a: u8 = 255
 let b: u8 = a +! 1 // 0
 ```
-for these two to work on types or objects they must implement or extend both the `Max` and `Min` traits.
+for these two to work on types they must implement both the `Max` and `Min` traits.
 ## Comparison Operators
 ```
 ==    equal
