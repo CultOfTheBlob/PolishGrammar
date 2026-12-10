@@ -112,3 +112,121 @@ A `when` is a compile time version of `if`:
 - The statements within a branch do not create a new scope
 - The compiler checks the semantics and code **only** for statements that belong to the first condition that is `true`
 - `when` statements are allowed at file scope
+## Pattern Matching
+The `match` keyword in Polish is very versatile, however, in its simplest use case it can work like a switch in other languages.
+```
+let day: String = i match {
+	0 => "Sunday",
+	1 => "Monday",
+	2 => "Tuesday",
+	3 => "Wednesday",
+	4 => "Thursday",
+	5 => "Friday",
+	6 => "Saturday",
+	_ => "invalid day" // matches must be exhaustive so if all cases are not covered, a default case must be provided. Removing this line would result in a compile time error
+}
+// the _ in the default case is simply a binding that throws the value away, if you need access to the value it can be bound to another name
+
+let day: String = i match {
+	0 => "Sunday",
+	1 => "Monday",
+	2 => "Tuesday",
+	3 => "Wednesday",
+	4 => "Thursday",
+	5 => "Friday",
+	6 => "Saturday",
+	day => @s"$day is invalid"
+}
+// note that matches are expressions and all branches must evaluate to the same type
+
+let a := i match {
+	0 => "Zero",
+	i => i
+} // this is invalid as i is an `int` and "Zero" is a `String`, however this is valid:
+let a: String | int = i match {
+	0 => "Zero",
+	i => i
+} // Here this bindings type is specified to be an anonymous union of either `String` or `int`, the compiler does not try to infer this to avoid unintended behaviour.
+
+// note that bindings defined in match expressions cannot shadow constants that are in scope
+let N :: 42
+let a := i match {
+	0 => println("1"),
+	1 => println("2"),
+	N => println("42"), // this case matches when i == N
+	n => println(@s"You gave me: $n")
+}
+
+// match expressions can also include guards like loops
+let a := i match {
+	1 => println("one, a lonely number"),
+	x if x == 2 || x == 3 => println("two’s company, three’s a crowd"),
+	x if x > 3 => println("4+, that’s a party"),
+	_ => println("i’m guessing your number is zero or less")
+}
+
+// multiple patterns can be grouped into one case
+let a := i match
+  1 | 3 | 5 | 7 | 9 => println("odd"),
+  2 | 4 | 6 | 8 | 10 => println("even"),
+  _ => println("some other number")
+```
+That was the basic syntax of the `match` keyword, however its only use is not to match over numbers. Any type that implements the `Ordered` trait can be matched with a `Range` like so:
+```
+let a := i match {
+	a @ 0..9 => println(@s"0-9 range: $a"),
+	b @ 10..19 => println(@s"10-19 range: $b"),
+	c @ 20..29 => println(@s"20-29 range: $c"),
+	_ => println("Honestly I have no idea, this is an unsolved computer science problem")
+} // notice that Polish supports `@` bindings, they allow you to define a binding matched to a specific pattern and use it later
+```
+Any type that implements the `Deconstruct` trait can also be matched. These types implement `Deconstruct` automatically:
+- [product types](ADTs.md) can be deconstructed into tuples
+- [sum types](ADTs.md) can be matched based on their variants and the data they hold
+- anonymous unions can be matched based on their types
+- sealed traits can be matched based on the objects that implement them
+Here are a few examples:
+```
+let Player :: sum {
+	Dead,
+	Alive: type {
+		health: u8,
+		position: [3]f32,
+		powerUp: sum { None, Speed, Strength }
+	}
+}
+
+let player := Player.Alive {
+	health = 100,
+	position = { 0, 0, 0 }
+	powerUp = .Strength
+}
+
+player match {
+	.Dead => println("player has a skill issue"),
+	.Alive(_, _, .None) => println("player got gud"),
+	.Alive(_, _, .Speed | .Strength) => println("powerups are cheating!!!"),
+	.Alive(health, _, _) if health < 10 => println("I'm at the edge of my seat"),
+	.Alive(_) => println("I can't think of more things to say")
+}
+```
+```
+let Direction :: sum {
+	North,
+	East,
+	South,
+	West,
+}
+
+let overcomplicatedUnion: String | int | Either[Direction, Array[int]] = Right::(Array::(1, 2, 3))
+
+overcomplicatedUnion match {
+	s: String => println(@s"Sonic says: $s"),
+	i: int => println(@s"this is bad joke number: $i"),
+	Left(.North) => println("if we keep going north we're gonna fall of the edge of the earth"),
+	Left(.East) => println("if we keep going north we're gonna fall of the edge of the earth"),
+	Left(.South) => println("if we keep going north we're gonna fall of the edge of the earth"),
+	Left(.West) => println("if we keep going north we're gonna fall of the edge of the earth"),
+	Right(array) => println(@s"oooh scary numbers: $array")
+}
+```
