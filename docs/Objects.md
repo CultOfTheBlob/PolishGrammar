@@ -60,7 +60,8 @@ object Player {
 		Player::init(health, attackDamage)
 	}
 
-	@destructor public proc drop(self)(using Alloc): unit -> {
+	// the `take` keyword marks that `self` must be the only reference to that object
+	@destructor public proc drop(take self)(using Alloc): unit -> {
 		Allocator::destroy(self)
 	}
 }
@@ -92,7 +93,7 @@ object Player {
 
 	@destructor public proc drop(self)(using Alloc): unit -> Allocator::destroy(self)
 	
-	public proc takeDamage(mut self, damage: u8): unit -> match self.state {
+	public proc takeDamage(mut self, damage: u8): unit -> self.state match {
 		.Alive => {
 			self.health -= damage
 			if self.health == 0 then self.state = .Dead
@@ -100,7 +101,7 @@ object Player {
 		.Dead => println("Player died!")
 	}
 
-	public proc moveTo(mut self, position: [2]f32): unit -> match self.state {
+	public proc moveTo(mut self, position: [2]f32): unit -> self.state match {
 		.Alive => self.position = position,
 		.Dead => println("Too dead to move!")
 	}
@@ -112,7 +113,8 @@ An objects members that are not tied to a specific instance of the object can be
 ```
 let Vector2 :: type [2]f32
 
-let mut player := Player::new(100)
+// note that this is the syntax to instantiate an object, this simply calls the `new` procedure
+let mut player := Player::(health = 100)
 
 player position // { 0, 0 }
 
@@ -141,12 +143,17 @@ mono object Game {
 	}
 
 	let mut state := State.Paused
-	
+
+	public proc getLevel(): Maybe[Level] -> state match {
+		.Loading(level) => Some::(level)
+		_ => None
+	}
+
 	public proc printState()(using IO): unit -> state match {
 		.Played => println("Game is playing"),
 		.Paused => println("Game is paused"),
 		.Loading(level) => { 
-			let level := match level => {
+			let level := level match => {
 				.Tuturial => "tutorial",
 				.SwampLevel => "swamp level",
 				.FinalBoss => "final boss"
@@ -156,9 +163,12 @@ mono object Game {
 		}
 	}
 
-	public proc pause(): unit -> state = .Paused
-	public proc play(): unit -> state = .Played
-	public proc load(level: Level): unit -> state = .Loading { level }
+	// the first parameter `mut` is equivalent to passing `mut self` to a procedure of an object
+	// except since there is only a single instance of a mono object the `self` keyword can be omitted
+	// this simply allows the procedure to mutate the objects members and marks it as causing side effects to callers
+	public proc pause(mut): unit -> state = .Paused
+	public proc play(mut): unit -> state = .Played
+	public proc load(mut, level: Level): unit -> state = .Loading { level }
 }
 
 Game::printState() // prints: "Game is paused"
@@ -174,5 +184,9 @@ Game::printState() // prints: "Game is loading swamp level"
 
 Game::load(Game::Level.FinalBoss)
 Game::printState() // prints: "Game is loading final boss"
+
+Game getLevel // Some(FinalBoss)
+Game::play()
+Game GetLevel // None
 ```
-Mono objects do no need constructors and destructors as there is only ever a single instance of them throughout the programs runtime.
+Mono objects do not need constructors and destructors as there is only ever a single instance of them throughout the programs runtime.
