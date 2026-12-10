@@ -61,7 +61,7 @@ object Player {
 	}
 
 	// the `take` keyword marks that `self` must be the only reference to that object
-	@destructor public proc drop(take self)(using Alloc): unit -> {
+	@destructor public proc drop(take self)(using Alloc): nothing -> {
 		Allocator::destroy(self)
 	}
 }
@@ -69,7 +69,7 @@ object Player {
 // its requirments are that the procedure must be named drop and must be public
 
 // this is the signature of the destroy procedure defined in the Allocator module:
-@require(destructor) public proc destroy[T](object: T)(using Alloc): unit -> //---
+@require(destructor) public proc destroy[T](object: T)(using Alloc): nothing -> //---
 
 // having explicit constructors and destructors allows for arbitrary code execution when initializing and destroying objects
 // note that both the `new`, and `drop` procedures can be overloaded
@@ -91,9 +91,9 @@ object Player {
 		Player::init(health, State.Alive)
 	}
 
-	@destructor public proc drop(self)(using Alloc): unit -> Allocator::destroy(self)
+	@destructor public proc drop(self)(using Alloc): nothing -> Allocator::destroy(self)
 	
-	public proc takeDamage(mut self, damage: u8): unit -> self.state match {
+	public proc takeDamage(mut self, damage: u8): nothing -> self.state match {
 		.Alive => {
 			self.health -= damage
 			if self.health == 0 then self.state = .Dead
@@ -101,7 +101,7 @@ object Player {
 		.Dead => println("Player died!")
 	}
 
-	public proc moveTo(mut self, position: [2]f32): unit -> self.state match {
+	public proc moveTo(mut self, position: [2]f32): nothing -> self.state match {
 		.Alive => self.position = position,
 		.Dead => println("Too dead to move!")
 	}
@@ -149,7 +149,7 @@ mono object Game {
 		_ => None
 	}
 
-	public proc printState()(using IO): unit -> state match {
+	public proc printState()(using IO): nothing -> state match {
 		.Played => println("Game is playing"),
 		.Paused => println("Game is paused"),
 		.Loading(level) => { 
@@ -166,9 +166,9 @@ mono object Game {
 	// the first parameter `mut` is equivalent to passing `mut self` to a procedure of an object
 	// except since there is only a single instance of a mono object the `self` keyword can be omitted
 	// this simply allows the procedure to mutate the objects members and marks it as causing side effects to callers
-	public proc pause(mut): unit -> state = .Paused
-	public proc play(mut): unit -> state = .Played
-	public proc load(mut, level: Level): unit -> state = .Loading { level }
+	public proc pause(mut): nothing -> state = .Paused
+	public proc play(mut): nothing -> state = .Played
+	public proc load(mut, level: Level): nothing -> state = .Loading { level }
 }
 
 Game::printState() // prints: "Game is paused"
