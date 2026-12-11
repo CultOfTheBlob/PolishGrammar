@@ -61,7 +61,8 @@ object Player {
 	}
 
 	// the `sole` keyword marks that `self` must be the only reference to that object
-	@destructor public proc drop(sole self)(using Alloc): nothing -> {
+	// the `take` keyword marks that `self` must be revoked as it will no longer be a valid binding
+	@destructor public proc drop(take sole self)(using Alloc): nothing -> {
 		Allocator::destroy(self)
 	}
 }
@@ -69,7 +70,7 @@ object Player {
 // its requirments are that the procedure must be named drop and must be public
 
 // this is the signature of the destroy procedure defined in the Allocator module:
-@require(destructor) public proc destroy[T: Ref](object: sole T)(using Alloc): nothing -> //---
+@require(destructor) public proc destroy[T: Ref](object: take sole T)(using Alloc): nothing -> //---
 
 // having explicit constructors and destructors allows for arbitrary code execution when initializing and destroying objects
 // note that both the `new`, and `drop` procedures can be overloaded
