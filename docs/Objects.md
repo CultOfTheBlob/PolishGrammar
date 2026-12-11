@@ -69,7 +69,7 @@ object Player {
 // its requirments are that the procedure must be named drop and must be public
 
 // this is the signature of the destroy procedure defined in the Allocator module:
-@require(destructor) public proc destroy[T: Object](object: sole T)(using Alloc): nothing -> //---
+@require(destructor) public proc destroy[T: Ref](object: sole T)(using Alloc): nothing -> //---
 
 // having explicit constructors and destructors allows for arbitrary code execution when initializing and destroying objects
 // note that both the `new`, and `drop` procedures can be overloaded
