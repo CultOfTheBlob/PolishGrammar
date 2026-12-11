@@ -92,8 +92,8 @@ object Player {
 		Player::init(health, State.Alive)
 	}
 
-	@destructor public proc drop(self)(using Alloc): nothing -> Allocator::destroy(self)
-	
+	@destructor public proc drop(take sole self)(using Alloc): nothing -> Allocator::destroy(self)
+
 	public proc takeDamage(mut self, damage: u8): nothing -> self.state match {
 		.Alive => {
 			self.health -= damage
