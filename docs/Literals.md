@@ -1,27 +1,41 @@
+# Literals
+
 ## Numbers
+
 Numerical literals are written similar to most other programming languages.
-```
+
+```polish
 let x :: 1000000000 // one billion
-let x :: 1_000_000_000 // one billion, underscores can be used to increase readabilty and are ignored
+let x :: 1_000_000_000 // one billion, underscores can be used to
+                       // increase readabilty and are ignored
 let x :: 1.0e9 // one billion, this is a floating point literal
-let x :: 2i // two mulitiplied by the square root of -1, imaginary numbers can be denoted with the i suffix
-let x :: 1 + 2i + 3j + 4k // the j and k suffixes also represent the two other imaginry numbers of quaternions
+let x :: 2i // two mulitiplied by the square root of -1,
+            // imaginary numbers can be denoted with the i suffix
+let x :: 1 + 2i + 3j + 4k // the j and k suffixes also represent the
+                          // two other imaginry numbers of quaternions
 let x :: 0b1000 // eight, the 0b suffix represents a binary literal
 let x :: 0o10 // eight, the 0o suffix represents an octal literal
 let x :: 0x8 // eight, the 0x suffix represents a hexadecimal literal
 let x :: 0h8 // eight, the 0x suffix represents a hexadecimal literal
 ```
-Hexadecimal float literals are prefixed with `0h` and specify the exact bit pattern of an IEEE-754 floating point value. The number of hexadecimal digits determines how the bits are interpreted: 4 digits for `f16`, 8 digits for `f32`, and 16 digits for `f64`.
-```
+
+Hexadecimal float literals are prefixed with `0h` and specify the exact bit
+pattern of an IEEE-754 floating point value. The number of hexadecimal digits
+determines how the bits are interpreted: 4 digits for `f16`, 8 digits for `f32`,
+and 16 digits for `f64`.
+
+```polish
 let oneF16 : f16 : 0h3c00
 let oneF32 : f32 : 0h3f80_0000
 let oneF64 : f64 : 0h3ff0_0000_0000_0000
 let inf    : f32 : 0h7f80_0000
 ```
+
 This is very similar to numerical literals in [Odin](https://odin-lang.org/)
 
 The type of numerical literals can also be specified like this:
-```
+
+```polish
 let x := 16i // int
 let x := 16i64 // i64
 
@@ -32,38 +46,65 @@ let x := 16f32 // f32
 
 // note this does not work with complex numbers
 ```
+
 ## Strings
-String literals are enclosed in double quotes and character literals in single quotes. Special characters are escaped with a backslash `\`.
-```
+
+String literals are enclosed in double quotes and character literals in single
+quotes. Special characters are escaped with a backslash `\`.
+
+```polish
 let helloWorld :: "Hello, world!"
 let a :: 'A'
 let newLine :: '\n' // newline character
 ```
+
 Raw strings are denoted with the `@r` string macro.
-```
+
+```polish
 let path :: @r"C:\Windows\notepad.exe"
 ```
+
 All strings can span multiple lines.
-```
+
+```polish
 let multilineString :: "
-	line one
-	line two
-		line three
-	" // Every non-blank line must start with the same indentation as the closing delimiter, otherwise it is a compile time error.
+    line one
+    line two
+        line three
+    " // Every non-blank line must start with the same indentation as the
+      // closing delimiter, otherwise it is a compile time error.
 ```
+
 ### String Interpolation
+
 String interpolation can be done with the `@s` string macro.
-```
+
+```polish
 let name :: "John"
 let age :: 42
+
 let interpolatedString :: @s"$name is $age years old" // "John is 42 years old"
-let interpolatedString :: @s"$name will be ${age + 1} years old next year" // "John will be 43 years old next year", full expressions can be interpolated using {}
+
+let interpolatedString :: @s"$name will be ${age + 1} years old next year"
+// "John will be 43 years old next year",
+// full expressions can be interpolated using {}
 ```
+
 ## Zero-sized Types
+
 ### Nothing
-the `nothing` type is a zero-sized type with only one valid instance: `()`. This is useful for functions that don't return anything. This is the same as "unit types" in [Rust](https://rust-lang.org/) and [Scala](https://scala-lang.org/).
-```
+
+the `nothing` type is a zero-sized type with only one valid instance: `()`. This
+is useful for functions that don't return anything. This is the same as "unit
+types" in [Rust](https://rust-lang.org/) and [Scala](https://scala-lang.org/).
+
+```polish
 let a : nothing : ()
 ```
+
 ### Never
-the `never` type is a zero-sized type with no valid instances. This is useful for procedures that never return. For example a procedure that runs in an infinite loop and only returns if an error occurs can have type `Result[never, Error]`.
+
+the `never` type is a zero-sized type with no valid instances. This is useful
+for procedures that never return. For example a procedure that runs in an
+infinite loop and only returns if an error occurs can have type
+`Result[never, Error]`.
