@@ -1,3 +1,5 @@
+# Concepts
+
 - [Literals](Literals.md)
 - [Declarations](Declarations.md)
 - [Primitives](Primitives.md)
@@ -10,3 +12,4 @@
 - [Objects](Objects.md)
 - [Procedure Literals](Procedure%20Literals.md)
 - [References](References.md)
+- [Traits](Traits.md)
