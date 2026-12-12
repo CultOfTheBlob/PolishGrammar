@@ -90,7 +90,25 @@ let matrix := Matrix {
 
 let a := matrix.2.3 // 6
 ```
+## Newtypes
+Polish supports the newtype pattern through defining product types like so:
+```
+let Age :: type u8
+
+// `Age` can be instantiated like this:
+let age := Age { 10 }
+// or this:
+let age: Age = 10
+```
+In the above example `Age` is a super-type of `u8`, so it can be passed where a `u8` is expected, but a `u8` cannot be passed where an `Age` is expected.
 ## Sum Types
+
+```
+let Age :: type int
+
+let vec := Vector4 { 1, 2, 3, 4 }
+let vec : [2]f32 = vec.xy * vec.zw
+```
 Sum types are similar to enums in other programming languages like [Odin](https://odin-lang.org/), however they can also store actual types like the enums in [Rust](https://rust-lang.org/). a sum type can be created using the `sum` keyword.
 ```
 let Directions :: sum {
