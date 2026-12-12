@@ -1,5 +1,8 @@
+# Primitives
+
 Primitives are passed by value and implicitly copied.
-```
+
+```polish
 // zero-sized types
 nothing // the only valid instance of `nothing` is ()
 never // there are no valid instances of `never`
@@ -19,5 +22,5 @@ complex32, complex64, complex128
 
 // Unicode code point
 glyph // a signed 32-bit integer
-	  // is a distinct type from `i32`
+      // is a distinct type from `i32`
 ```
