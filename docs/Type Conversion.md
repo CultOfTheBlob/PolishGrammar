@@ -23,5 +23,12 @@ This explicit conversion also works between any `A` and `B` where `A: Into[B]`.
 let a: A = //---
 let b: B = A<B>
 // the above is just syntactical sugar for this:
-let b: B = A.into[B]()
+let b: B = A into[B]
+```
+If a conversion might fail, meaning that given `A` and `B` `A: TryInto[B]`. it can be denoted with a `?` like so:
+```
+let a: A = //---
+let b: B = A<?B>
+// the above is just syntactical sugar for this:
+let b: B = A tryInto[B]
 ```
