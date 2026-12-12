@@ -2,7 +2,7 @@
 
 Primitives are passed by value and implicitly copied.
 
-```polish
+```rust
 // zero-sized types
 nothing // the only valid instance of `nothing` is ()
 never // there are no valid instances of `never`

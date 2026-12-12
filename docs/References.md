@@ -10,7 +10,7 @@ reference (this trait cannot be implemented manually either). Their destruction
 is usually left up to the garbage collector, however Polish has systems to
 destroy objects manually in a safe manner.
 
-```polish
+```rust
 // this is the signature for a basic destructor:
 @destructor public proc drop(take sole self)(using Alloc): nothing -> {
     Allocator::destroy(self)
@@ -27,7 +27,7 @@ Usually the `drop` procedure is only called by the garbage collector when there
 are no more references to an object. However Polish allows you to check if a
 reference to an object is the only one using the `ifUnique` procedure like so:
 
-```polish
+```rust
 let string: String = "some string"
 
 // currently the `string` binding is the only reference to this object
@@ -36,7 +36,7 @@ string.ifUnique((sole self) -> println("this reference is unique"))
 // prints: "this reference is unique"
 ```
 
-```polish
+```rust
 let string: String = "some string"
 let secondRefToString: String = string
 
@@ -60,7 +60,7 @@ string.ifUnique((sole self) -> {
 } // prints: "this reference is unique"
 ```
 
-```polish
+```rust
 let string: String = "some string"
 
 string.ifUnique((sole self) -> self.drop())
@@ -75,7 +75,7 @@ up and the binding remains valid.
 
 This is the `revoke` procedures signature:
 
-```polish
+```rust
 @no_overload public proc revoke(take self): nothing -> ()
 ```
 

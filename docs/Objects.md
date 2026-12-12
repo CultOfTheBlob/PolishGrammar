@@ -4,7 +4,7 @@ Objects in Polish are a way to couple data with functionality, they function
 closest to classes in [Scala](https://scala-lang.org/), with some key
 differences.
 
-```polish
+```rust
 // this is how a basic object is defined:
 object Player {
     //---
@@ -96,7 +96,7 @@ object Player {
 Objects can define other arbitrary let bindings and procedures, here's an
 example of a slightly more feature rich player:
 
-```polish
+```rust
 object Player {
     let Position :: type [2]f32
     let State :: sum { Alive, Dead }
@@ -135,7 +135,7 @@ would be more idiomatic.
 An objects members that are not tied to a specific instance of the object can be
 accessed by using the `::` syntax like so:
 
-```polish
+```rust
 let Vector2 :: type [2]f32
 
 // note that this is the syntax to instantiate an object,
@@ -159,7 +159,7 @@ Mono objects in Polish are similar to static classes in other languages, their
 functionality is closest to objects defined with the `object` keyword in
 [Scala](https://scala-lang.org/).
 
-```polish
+```rust
 mono object Game {
     let public Level :: sum {
         Tuturial,

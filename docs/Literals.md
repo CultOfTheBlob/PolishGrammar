@@ -4,7 +4,7 @@
 
 Numerical literals are written similar to most other programming languages.
 
-```polish
+```rust
 let x :: 1000000000 // one billion
 let x :: 1_000_000_000 // one billion, underscores can be used to
                        // increase readabilty and are ignored
@@ -24,7 +24,7 @@ pattern of an IEEE-754 floating point value. The number of hexadecimal digits
 determines how the bits are interpreted: 4 digits for `f16`, 8 digits for `f32`,
 and 16 digits for `f64`.
 
-```polish
+```rust
 let oneF16 : f16 : 0h3c00
 let oneF32 : f32 : 0h3f80_0000
 let oneF64 : f64 : 0h3ff0_0000_0000_0000
@@ -35,7 +35,7 @@ This is very similar to numerical literals in [Odin](https://odin-lang.org/)
 
 The type of numerical literals can also be specified like this:
 
-```polish
+```rust
 let x := 16i // int
 let x := 16i64 // i64
 
@@ -52,7 +52,7 @@ let x := 16f32 // f32
 String literals are enclosed in double quotes and character literals in single
 quotes. Special characters are escaped with a backslash `\`.
 
-```polish
+```rust
 let helloWorld :: "Hello, world!"
 let a :: 'A'
 let newLine :: '\n' // newline character
@@ -60,13 +60,13 @@ let newLine :: '\n' // newline character
 
 Raw strings are denoted with the `@r` string macro.
 
-```polish
+```rust
 let path :: @r"C:\Windows\notepad.exe"
 ```
 
 All strings can span multiple lines.
 
-```polish
+```rust
 let multilineString :: "
     line one
     line two
@@ -79,7 +79,7 @@ let multilineString :: "
 
 String interpolation can be done with the `@s` string macro.
 
-```polish
+```rust
 let name :: "John"
 let age :: 42
 
@@ -98,7 +98,7 @@ the `nothing` type is a zero-sized type with only one valid instance: `()`. This
 is useful for functions that don't return anything. This is the same as "unit
 types" in [Rust](https://rust-lang.org/) and [Scala](https://scala-lang.org/).
 
-```polish
+```rust
 let a : nothing : ()
 ```
 

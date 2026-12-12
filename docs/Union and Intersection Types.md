@@ -6,7 +6,7 @@ Polish does not support named unions as [sum types](ADTs.md) already achieve
 that functionality and are more versatile. However anonymous unions are defined
 with the `|` operator:
 
-```polish
+```rust
 let mut stringOrInt: String | int = "some string"
 stringOrInt = 16
 stringOrInt = "some other string"
@@ -26,7 +26,7 @@ proc f(t: String | int): nothing -> {
 Intersection types are similar to unions, they also cannot be named types. An
 intersection type is defined with the `&` operator:
 
-```polish
+```rust
 let mut stringAndInt: String & int
 // Since no types can be both a String and an int the only valid instance of
 // this type would be `never` and `never` has no valid instances so this
@@ -47,7 +47,7 @@ takesStringAndInt neverReturns
 
 This is an actual use case for an intersection type:
 
-```polish
+```rust
 proc addAndSubtract(mut n: Sum & Sub): nothing -> {
     n = n + 8
     n = n - 4

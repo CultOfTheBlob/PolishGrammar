@@ -5,14 +5,14 @@ implemented by other types. They are closest in functionality to the traits in
 [Scala](https://scala-lang.org/). Note that Polish does not support inheritance
 so composition is the standard for abstracting out behavior.
 
-```polish
+```rust
 // a trait can be defined simply with the `trait` keyword:
 trait Area {}
 ```
 
 Traits can define any members that objects can define with the exception of fields.
 
-```polish
+```rust
 trait Area {
     let Pi :: 3.14
 
@@ -22,7 +22,7 @@ trait Area {
 
 To implement a trait for an [object](Objects.md), the `implements` keyword is used.
 
-```polish
+```rust
 trait Area {
     let Pi :: 3.14
 
@@ -41,7 +41,7 @@ object Circle implements Area {
 
 Traits can also define default definitions for their members.
 
-```polish
+```rust
 trait Health {
     let mut health: u8
 
@@ -63,7 +63,7 @@ object WeakPlayer implements Health {
 
 An object can implement multiple traits.
 
-```polish
+```rust
 // ignore the fact that `Pi` should probably be defined in `Circle` and not these two traits
 // treat it as a learning experience
 
@@ -99,7 +99,7 @@ object Circle implements Area, Circumference {
 
 Traits can also require other traits to be implemented on an object like so:
 
-```polish
+```rust
 trait Height {
     let height: f32
 }
@@ -136,7 +136,7 @@ object Square implements Area, Height, Width {
 Traits with different requirements are treated as different, even if they have
 the same name.
 
-```polish
+```rust
 trait Height {
     let height: f32
 }
@@ -180,7 +180,7 @@ Note that this is an incredibly over-complicated way to model shapes with areas.
 A more idiomatic and simpler way to model the above would be with
 [ADTs](ADTs.md) like so:
 
-```polish
+```rust
 trait Area {
     public proc area(self): f32
 }
@@ -212,7 +212,7 @@ As seen above, the `implement` keyword allows you to define implementations of
 traits for types outside of the types body. The below examples use product types
 but the same can be done with objects.
 
-```polish
+```rust
 let Vector3 :: [3]f32
 
 // a simple implementation that defines some arbitrary members looks like this:
@@ -229,7 +229,7 @@ let dot := vec dot Vector3::Zero // { 0, 0, 0 }
 
 Implementing a specific trait the for a type can be done like so:
 
-```polish
+```rust
 trait Area {
     public proc area(self): f32
 }
@@ -253,7 +253,7 @@ objects definition. This would defeat the purpose of an external implementation.
 To mark that an object cannot have any external implementations, the `sealed`
 keyword can be used like so:
 
-```polish
+```rust
 sealed object Player {
     //---
 }
@@ -266,7 +266,7 @@ Sealed traits are traits that can only be implemented in the same module as the
 trait, this allow the compiler to infer all of the traits sub-types and allows
 for exhaustive pattern matching, for example:
 
-```polish
+```rust
 sealed trait Either[+L, +R] {}
 
 object Left[+L, +R] implements Either[L, R] {
@@ -305,7 +305,7 @@ let unwrapped := either match {
 In a trait, the `Self` type is a type alias for whatever type is implementing
 the trait.
 
-```polish
+```rust
 trait Add {
     public proc add(self, rhs: Self): Self
 }

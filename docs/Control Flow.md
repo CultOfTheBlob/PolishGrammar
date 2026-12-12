@@ -2,7 +2,7 @@
 
 ## Conditional Expressions
 
-```polish
+```rust
 let powerLevel := 8999
 
 if powerLevel > 9000 then {
@@ -31,14 +31,14 @@ println(response)
 
 Here is a basic for loop that loops 10 times:
 
-```polish
+```rust
 loop for i <- 0..10 do println(i)
 // the expression p <- e generates a binding of p for each iteration of e
 ```
 
 A loop can have multiple "for generators" over various bindings:
 
-```polish
+```rust
 let Width :: 1920
 let Height :: 1080
 
@@ -50,7 +50,7 @@ do println("position: [$x $y]")
 
 Loops can also contain guards:
 
-```polish
+```rust
 loop
     for i <- 1..10
     if i % 2 == 0
@@ -59,7 +59,7 @@ do println(i)
 
 Generators are not required in a loop.
 
-```polish
+```rust
 loop do println("This is an infinite loop")
 // the above loops infinitely
 // gaurds can be added like so:
@@ -72,7 +72,7 @@ Thus Polish has no while keyword.
 Loops can also be expressions that yield values by replacing the `do` keyword
 with the `yield` keyword.
 
-```polish
+```rust
 let divisableBySix := loop
         for i <- 1..=36
         if i % 2 == 0 && i % 3 == 0
@@ -86,7 +86,7 @@ keyword, `break` must return a something if used within a loop expression. Note
 that there is now `continue` keyword in Polish as its functionality can be
 achieved more concisely with guards.
 
-```polish
+```rust
  let value := loop for i <- 1..100 yield {
     if i == 16 then break "Ah thats my favorite number thats far enough"
     i.toString()
@@ -97,7 +97,7 @@ achieved more concisely with guards.
 A loops "for generators" can also have tags that `break` can target specifically
 like this:
 
-```polish
+```rust
 loop
     :outer for i <- 10
     :inner for j <- 10
@@ -120,7 +120,7 @@ loop :outer for i <- 10 do {
 the `defer` keyword defers the line execution of an expression until the end of
 the scope its in.
 
-```polish
+```rust
 {
     println("start of scope")
     defer println("1")
@@ -150,7 +150,7 @@ A `when` is a compile time version of `if`:
 The `match` keyword in Polish is very versatile, however, in its simplest use
 case it can work like a switch in other languages.
 
-```polish
+```rust
 let day: String = i match {
     0 => "Sunday",
     1 => "Monday",
@@ -221,7 +221,7 @@ That was the basic syntax of the `match` keyword, however its only use is not to
 match over numbers. Any type that implements the `Ordered` [trait](Traits.md)
 can be matched with a `Range` like so:
 
-```polish
+```rust
 let a := i match {
     a @ 0..9 => println(@s"0-9 range: $a"),
     b @ 10..19 => println(@s"10-19 range: $b"),
@@ -241,7 +241,7 @@ types implement `Deconstruct` automatically:
 - sealed [traits](Traits.md) can be matched based on the objects that implement them
   Here are a few examples:
 
-```polish
+```rust
 let Player :: sum {
     Dead,
     Alive: type {
@@ -266,7 +266,7 @@ player match {
 }
 ```
 
-```polish
+```rust
 let Direction :: sum {
     North,
     East,

@@ -2,7 +2,7 @@
 
 The `let` keyword declares a new binding.
 
-```polish
+```rust
 let constantValue :: 4 // this can be a constant
 let value := 'a' // an immutable value
 let mut mutableValue := false // a mutable value
@@ -11,7 +11,7 @@ let mut mutableValue := false // a mutable value
 The `let` keyword is also used to declare sum types and product types. The type
 of a `let` binding can be specified as such:
 
-```polish
+```rust
 let x : i32 : 4 // this is a constant 32-bit integer
 let str: String = "Hello, world" // this is an immutable string
 ```
@@ -23,7 +23,7 @@ If a binding is left unassigned, `let` bindings will use the types `Default`
 value. If the type does not implement `Default` this will lead to a compile time
 error.
 
-```polish
+```rust
 let x: i32 // 0
 let y: bool // false
 let z: f32 // 0.0
@@ -36,7 +36,7 @@ product types where all the fields implement default.
 Multiple `let` bindings can be grouped together so long as they are all of the
 same type.
 
-```polish
+```rust
 let x, y := 3, 4 // x and y are both integers
 let z, w := 2.8, "hello" // ERROR: z and w are not of the same type
 let a, b: String // a and b are both an empty string
@@ -46,7 +46,7 @@ let a, b: String // a and b are both an empty string
 
 `let` bindings can be shadowed, this is preferred over declaring mutable bindings.
 
-```polish
+```rust
 let x := 0
 let x := "hello" // this is valid code
 

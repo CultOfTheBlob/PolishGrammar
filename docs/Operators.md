@@ -8,7 +8,7 @@ by implementing the relevant traits.
 
 ### Unary
 
-```polish
+```rust
 +                          is 0 + x
 -    negation              is 0 - x
 ~    bitwise complement    is m ~ x where m = "all bits set to 1" for unsigned x
@@ -17,7 +17,7 @@ by implementing the relevant traits.
 
 ### Binary
 
-```polish
+```rust
 +     sum                    integers, floats, complex numbers, `T: Sum`
 -     subtraction            integers, floats, complex numbers, `T: Sub`
 *     multiplication         integers, floats, complex numbers, `T: Mul`
@@ -38,7 +38,7 @@ they clamp to the maximum and minimum possible values of `T` to avoid
 overflowing. Checked versions of these operators are accessible by suffixing `?`
 to the operator, Checked operators return a `Maybe[T]` instead of overflowing.
 
-```polish
+```rust
 let a: u8 = 255
 let b: u8 = a + 1 // 255
 let b: Maybe[u8] = a +? 1 // None
@@ -46,7 +46,7 @@ let b: Maybe[u8] = a +? 1 // None
 
 Similar to checked operators, wrapping operators can be achieved with a `!` suffix:
 
-```polish
+```rust
 let a: u8 = 255
 let b: u8 = a +! 1 // 0
 ```
@@ -55,7 +55,7 @@ for these two to work on types they must implement both the `Max` and `Min` [tra
 
 ## Comparison Operators
 
-```polish
+```rust
 ==    equal
 !=    not equal
 <     less
@@ -68,7 +68,7 @@ for these two to work on types they must implement both the `Max` and `Min` [tra
 
 ## Logical Operators
 
-```polish
+```rust
 &&    conditional AND    a && b  is "b if a else false"
 ||    conditional OR     a || b  is "true if a else b"
 !     NOT                !a      is "not a"
@@ -76,7 +76,7 @@ for these two to work on types they must implement both the `Max` and `Min` [tra
 
 ## Compound Binary Operators
 
-```polish
+```rust
 +=     sum and assign                    a += b is a = a + b
 -=     subtraction and assign            a -= b is a = a - b
 *=     multiplication and assign         a *= b is a = a * b
