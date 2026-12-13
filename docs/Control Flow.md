@@ -235,11 +235,16 @@ let a := i match {
 Any type that implements the `Deconstruct` trait can also be matched. These
 types implement `Deconstruct` automatically:
 
-- [product types](ADTs.md) can be deconstructed into tuples
-- [sum types](ADTs.md) can be matched based on their variants and the data they hold
-- [anonymous unions](Union%20and%20Intersection%20Types.md) can be matched based on their types
-- sealed [traits](Traits.md) can be matched based on the objects that implement them
-  Here are a few examples:
+- [product types][adts] can be deconstructed into tuples
+- [sum types][adts] can be matched based on their variants and the data they hold
+- [anonymous unions][union] can be matched based on their types
+- [sealed traits][traits] can be matched based on the objects that implement them
+
+[traits]: Traits.md
+[adts]: ADTs.md
+[union]: Union%20and%20Intersection%20Types.md
+
+Here are a few examples:
 
 ```rust
 let Player :: sum {
