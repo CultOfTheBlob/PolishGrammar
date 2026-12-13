@@ -6,13 +6,10 @@ Numerical literals are written similar to most other programming languages.
 
 ```rust
 let x :: 1000000000 // one billion
-let x :: 1_000_000_000 // one billion, underscores can be used to
-                       // increase readabilty and are ignored
+let x :: 1_000_000_000 // one billion, underscores can be used to increase readabilty and are ignored
 let x :: 1.0e9 // one billion, this is a floating point literal
-let x :: 2i // two mulitiplied by the square root of -1,
-            // imaginary numbers can be denoted with the i suffix
-let x :: 1 + 2i + 3j + 4k // the j and k suffixes also represent the
-                          // two other imaginry numbers of quaternions
+let x :: 2i // two mulitiplied by the square root of -1, imaginary numbers can be denoted with the i suffix
+let x :: 1 + 2i + 3j + 4k // the j and k suffixes also represent the two other imaginry numbers of quaternions
 let x :: 0b1000 // eight, the 0b suffix represents a binary literal
 let x :: 0o10 // eight, the 0o suffix represents an octal literal
 let x :: 0x8 // eight, the 0x suffix represents a hexadecimal literal
