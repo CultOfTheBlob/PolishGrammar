@@ -267,7 +267,17 @@ trait, this allow the compiler to infer all of the traits sub-types and allows
 for exhaustive pattern matching, for example:
 
 ```rust
-sealed trait Either[+L, +R] {}
+sealed trait Either[+L, +R] {
+    public proc isLeft(self): bool -> self match {
+        Left(_) => true,
+        Right(_) => false
+    }
+
+    public proc isRight(self): bool -> self match {
+        Left(_) => false,
+        Right(_) => true
+    }
+}
 
 object Left[+L, +R] implements Either[L, R] {
     let field value: L
@@ -317,5 +327,3 @@ implement Add for Number {
     public proc add(self, rhs: Number): Number -> self + rhs
 }
 ```
-
-## Implementing Traits for Sum Types
