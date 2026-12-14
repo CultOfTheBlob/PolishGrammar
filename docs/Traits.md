@@ -108,7 +108,7 @@ trait Width {
     let width: f32
 }
 
-trait Area(requires Width, Height) {
+trait Area requires Width and Height {
     public proc area(self): f32 -> self.width * self.height
 }
 
@@ -145,7 +145,7 @@ trait Width {
     let width: f32
 }
 
-trait Area(requires Width, Height) {
+trait Area requires Width and Height {
     public proc area(self): f32 -> self.width * self.height
 }
 
@@ -153,7 +153,7 @@ trait Radius {
     let radius: f32
 }
 
-trait Area(requires Radius) {
+trait Area requires Radius {
     let Pi :: 3.14
 
     public proc area(self): f32 -> self.radius * self.radius * Pi
@@ -325,5 +325,28 @@ let Number :: type i32
 
 implement Add for Number {
     public proc add(self, rhs: Number): Number -> self + rhs
+}
+```
+
+## Type Aliases
+
+Traits can define type aliases that are then filled in by the types that
+implement them.
+
+```rs
+trait SomeTrait {
+    alias Return
+
+    public proc returnSomething(): Return
+}
+```
+
+When implementing this trait, the type alias must be replaced with a concrete type.
+
+```rs
+object SomeObject implements SomeTrait {
+    alias Return :: String
+
+    public proc returnSomething(): Return -> "some string"
 }
 ```
