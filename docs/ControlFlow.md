@@ -32,13 +32,44 @@ Conditional Expressions can match to patterns like so:
 ```rust
 let maybeString: Maybe[String] = Some::("this is a string")
 
-let s if maybeString == Some(s) then {
+if let Some(s) := maybeString then {
     println(@s"whoa the string was: $s")
 }
 
 // here the type of `s` is `Some[String]`. it can be specified like so:
-let s: Some[String] if maybeString == Some(s) then {
+if let Some(s): Some[String] = maybeString then {
     println(@s"whoa the string was: $s")
+}
+```
+
+Patterns can also have else conditions.
+
+```rs
+let either: Either[String, int] = Right::(4)
+
+if let Left(s) := either then {
+    println(@s"the string was $s")
+} else if let Right(i) := either then {
+    println(@s"the integer was $i")
+}
+// in this specific scenarion using a `match` would be better
+
+// however else conditions can be used for early returns like so:
+proc stringLength(in: Maybe[String]): int -> {
+    let Some(string) := in else {
+        return 0
+    }
+
+    string len
+}
+
+// this is more readable than something like this:
+proc stringLength(in: Maybe[String]): int -> {
+    if let Some(string) := in then {
+        return string len
+    }
+
+    0
 }
 ```
 
