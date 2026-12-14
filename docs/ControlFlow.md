@@ -27,6 +27,21 @@ else "well this is a bit awkward.."
 println(response)
 ```
 
+Conditional Expressions can match to patterns like so:
+
+```rust
+let maybeString: Maybe[String] = Some::("this is a string")
+
+let s if maybeString == Some(s) then {
+    println(@s"whoa the string was: $s")
+}
+
+// here the type of `s` is `Some[String]`. it can be specified like so:
+let s: Some[String] if maybeString == Some(s) then {
+    println(@s"whoa the string was: $s")
+}
+```
+
 ## Loops
 
 Here is a basic for loop that loops 10 times:
@@ -242,7 +257,7 @@ types implement `Deconstruct` automatically:
 
 [traits]: Traits.md
 [adts]: ADTs.md
-[union]: Union%20and%20Intersection%20Types.md
+[union]: UnionAndIntersectionTypes.md
 
 Here are a few examples:
 
