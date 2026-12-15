@@ -79,7 +79,7 @@ trait Circumference {
     public proc circumference(self): f32
 }
 
-object Circle implements Area, Circumference {
+object Circle implements Area and Circumference {
     // note that since `Pi` is a member of both traits, it is ambiguous to the compiler
     // to resolve this it must be overwritten in this objects body like so:
     let Pi :: Area::Pi
@@ -113,7 +113,7 @@ trait Area requires Width and Height {
 }
 
 // note that not implementing `Height` and `Width` will result in a compile time error
-object Rectangle implements Area, Height, Width {
+object Rectangle implements Area and Height and Width {
     override let field height: f32
     override let field width: f32
 
@@ -122,7 +122,7 @@ object Rectangle implements Area, Height, Width {
 }
 
 // we can use these same traits to implement a square aswell
-object Square implements Area, Height, Width {
+object Square implements Area and Height and Width {
     let field sideLength: f32
 
     let height: f32 = sideLength
@@ -160,15 +160,15 @@ trait Area requires Radius {
 }
 
 
-object Rectangle implements Area, Height, Width {
+object Rectangle implements Area and Height and Width {
     //---
 }
 
-object Square implements Area, Height, Width {
+object Square implements Area and Height and Width {
     //---
 }
 
-object Circle implements Area, Radius {
+object Circle implements Area and Radius {
     let field radius: f32
 
     @constructor public proc new(radius: f32)(using Alloc): Circle -> Circle::init(radius)
