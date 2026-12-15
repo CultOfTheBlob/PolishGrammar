@@ -353,3 +353,29 @@ object SomeObject implements SomeTrait {
     public proc returnSomething(): Return -> "some string"
 }
 ```
+
+Type aliases can also have [type bounds](Generics.md). Here is an example of the
+"Subject Observer" pattern:
+
+```rs
+trait SubjectObserver {
+    alias S <: Subject
+    alias O <: Observer
+
+    trait Subject requires S {
+        let mut observers: Array[O] = Array::()
+
+        public proc subscribe(mut self, observer: O): nothing -> {
+            self.observers = self.observers :: observer
+        }
+
+        public proc publish(self) {
+            loop for observer <- self.observers do observer notify self
+        }
+    }
+
+    trait Observer {
+        public proc notify(sub: S): nothing
+    }
+}
+```
