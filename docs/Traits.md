@@ -189,8 +189,8 @@ let Rectangle :: type { height: f32, width: f32 }
 let Square :: type { sideLength: f32 }
 let Circle :: type { radius: f32 }
 
-// note that these types cannot directly implement traits using the `implements` keyword the same way objects can
-// instead, traits can be implemented for types outside of their own definitions like so:
+// note that these types cannot directly implement traits using the `implements` keyword
+// traits can be implemented for types outside of their own definitions like so:
 implement Area for Rectangle {
     public proc area(self): f32 -> self.height * self.width
 }
@@ -219,7 +219,9 @@ let Vector3 :: [3]f32
 implement Vector3 {
     let public Zero :: Vector3 { 0, 0, 0 }
 
-    public proc dot(self, rhs: Vector3): Vector3 -> (self.x * self.x) + (self.y * self.y) + (self.z * self.z)
+    public proc dot(self, rhs: Vector3): Vector3 -> {
+        (self.x * self.x) + (self.y * self.y) + (self.z * self.z)
+    }
 }
 
 // it can be used like so:
@@ -293,7 +295,8 @@ object Left[+L, +R] implements Either[L, R] {
     @destructor public proc drop(take sole self)(using Alloc): nothing -> Allocator::destroy(self)
 }
 
-// sealed traits automatically implement `Deconstruct` for their sub-types so we can pattern match on an instance of `Either` like so:
+// sealed traits automatically implement `Deconstruct` for their sub-types
+// so we can pattern match on an instance of `Either` like so:
 
 let either: Either[String, int] = Left::("some string")
 
