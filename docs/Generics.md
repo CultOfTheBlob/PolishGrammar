@@ -108,7 +108,4 @@ Higher kinded types are types that wrap other generic types, for example
 trait Functor[F[_]] {
   public proc map[T, U](fa: F[T], f: T -> U): F[U]
 }
-
-proc mapF[F[_]: Functor, T, U](fa: F[T], f: T => U)(using Functor[F]): F[U] ->
-    Functor[F] map fa f
 ```

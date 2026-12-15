@@ -13,4 +13,5 @@
 - [Procedure Literals](ProcedureLiterals.md)
 - [References](References.md)
 - [Traits](Traits.md)
+- [Generics](Generics.md)
 - [Type Rules](TypeRules.md)
