@@ -104,4 +104,4 @@ let a : nothing : ()
 the `never` type is a zero-sized type with no valid instances. This is useful
 for procedures that never return. For example a procedure that runs in an
 infinite loop and only returns if an error occurs can have type
-`Result[never, Error]`.
+`Result[never]`.
