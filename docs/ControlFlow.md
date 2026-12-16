@@ -264,7 +264,7 @@ let a := i match
 ```
 
 That was the basic syntax of the `match` keyword, however its only use is not to
-match over numbers. Any type that implements the `Ordered` [trait](Traits.md)
+match over numbers. Any type that implements the `Ord` [trait](Traits.md)
 can be matched with a `Range` like so:
 
 ```rust
