@@ -126,6 +126,9 @@ Thread // creating and manipulating threads on the cpu
 Async  // performing asynchronous operations
 ```
 
+All of these types implement `Effect`. Any procedure that takes a subtype of
+`Effect` as a context parameter is considered impure.
+
 ## Variadic Parameters
 
 Procedures in Polish support variadic parameters using the `..` syntax like so:
@@ -145,7 +148,7 @@ proc doSomethingReallyComplicated(
     a: int,
     bs: ..int,
     c: int,
-    ds: ..int
+    ds: ..int,
 ): int -> //---
 
 let x := doSomethingReallyComplicated (0) (1, 2, 3) (4) (5, 6, 7)
@@ -155,7 +158,7 @@ proc doSomethingEvenMoreComplicated(
     a: int,
     bs: ..int,
     c: int,
-    ds: ..int
+    ds: ..int,
 )(using Io): nothing -> //---
 
 // it can be called like so:
