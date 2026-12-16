@@ -32,7 +32,7 @@ let string: String = "some string"
 
 // currently the `string` binding is the only reference to this object
 
-string.ifUnique((sole self) -> println("this reference is unique"))
+string.ifUnique((sole s: String) -> println("this reference is unique"))
 // prints: "this reference is unique"
 ```
 
@@ -42,11 +42,11 @@ let secondRefToString: String = string
 
 // currently the `string` binding is not the only reference to this object
 
-string.ifUnique((sole self) -> {
+string.ifUnique((sole s: String) -> {
     println("this reference is unique"))
 } // closure does not execute
 
-secondRefToString.ifUnique((sole self) -> {
+secondRefToString.ifUnique((sole s: String) -> {
     println("this reference is unique"))
 } // same here
 
@@ -55,7 +55,7 @@ secondRefToString.ifUnique((sole self) -> {
 secondRefToString.revoke() // this binding is no longer a reference to the object
 
 // now string is the only reference to the object so:
-string.ifUnique((sole self) -> {
+string.ifUnique((sole s: String) -> {
     println("this reference is unique"))
 } // prints: "this reference is unique"
 ```
@@ -63,15 +63,12 @@ string.ifUnique((sole self) -> {
 ```rust
 let string: String = "some string"
 
-string.ifUnique((sole self) -> self.drop())
+string.ifUnique((sole s: String) -> s.drop())
 // the underlying object is now destroyed and no longer exists in memory
 ```
 
 Note that trying to access a binding that has been revoked results in a compile
-time error. Furthermore passing a `sole T` to a procedure automatically revokes
-that binding to prevent accessing memory that was destroyed. if the `ifUnique`
-procedure does not pass `sole self` to any other procedures it is returned back
-up and the binding remains valid.
+time error.
 
 This is the `revoke` procedures signature:
 
