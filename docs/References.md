@@ -32,7 +32,7 @@ let string: String = "some string"
 
 // currently the `string` binding is the only reference to this object
 
-string.ifUnique((sole s: String) -> println("this reference is unique"))
+string.ifUnique(take sole s -> @debug("this reference is unique"))
 // prints: "this reference is unique"
 ```
 
@@ -42,28 +42,42 @@ let secondRefToString: String = string
 
 // currently the `string` binding is not the only reference to this object
 
-string.ifUnique((sole s: String) -> {
-    println("this reference is unique"))
+string.ifUnique(take sole s -> {
+    @debug("this reference is unique"))
 } // closure does not execute
 
-secondRefToString.ifUnique((sole s: String) -> {
-    println("this reference is unique"))
+secondRefToString.ifUnique(take sole s -> {
+    @debug("this reference is unique"))
 } // same here
+```
 
-// the `revoke` procedure destroys a reference to an object
+```rust
+let string: String = "some string"
+let secondRefToString: String = string
 
-secondRefToString.revoke() // this binding is no longer a reference to the object
+// the `revoke` procedure destroys a reference to an object:
+secondRefToString.revoke()
+// this binding is no longer a usable in this scope
 
 // now string is the only reference to the object so:
-string.ifUnique((sole s: String) -> {
-    println("this reference is unique"))
+string.ifUnique(take sole s -> {
+    @debug("this reference is unique"))
 } // prints: "this reference is unique"
+```
+
+This is the signature of the `ifUnique` procedure:
+
+```rs
+@no_overload public proc ifUnique(
+    take sole self,
+    then: (take sole s: Self) -> nothing,
+)(using Alloc): nothing -> //---
 ```
 
 ```rust
 let string: String = "some string"
 
-string.ifUnique((sole s: String) -> s.drop())
+string.ifUnique(take sole s -> s.drop())
 // the underlying object is now destroyed and no longer exists in memory
 ```
 
@@ -77,3 +91,15 @@ This is the `revoke` procedures signature:
 ```
 
 This procedure has no body.
+
+The `ifUniqueOrElse` procedure works similarly to the `ifUnique` procedure but
+takes a second [procedure literal](ProcedureLiterals.md) in case the given
+reference is not the only reference to that object. This is its signature:
+
+```rs
+@no_overload public proc ifUniqueOrElse(
+    take sole self,
+    then: (take sole s: Self) -> nothing,
+    otherwhise: (s: Self) -> nothing
+)(using Alloc): nothing -> //---
+```
