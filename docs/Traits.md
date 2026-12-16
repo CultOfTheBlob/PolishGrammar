@@ -178,7 +178,7 @@ object Circle implements Area and Radius {
 
 Note that this is an incredibly over-complicated way to model shapes with areas.
 A more idiomatic and simpler way to model the above would be with
-[ADTs](ADTs.md) like so:
+[product types](ADTs.md#product-types) like so:
 
 ```rust
 trait Area {
@@ -354,8 +354,8 @@ object SomeObject implements SomeTrait {
 }
 ```
 
-Type aliases can also have [type bounds](Generics.md). Here is an example of the
-"Subject Observer" pattern:
+Type aliases can also have [type bounds](Generics.md#type-bounds). Here is an
+example of the "Subject Observer" pattern:
 
 ```rs
 trait SubjectObserver {
