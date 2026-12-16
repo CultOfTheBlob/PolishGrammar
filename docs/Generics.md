@@ -1,7 +1,13 @@
 # Generics
 
-Generics in Polish are a far more powerful than in most other languages. Here is
-a simple example of a generic procedure:
+Generics are one of the ways that Polish allows for polymorphism.
+
+## Type Bounds
+
+Generics in Polish can define a combination of different lower and upper bounds
+to restric the range of types they include.
+
+### Upper Bounds
 
 ```rs
 proc add[T <: Add](lhs: T, rhs: T): T -> lhs + rhs
@@ -33,7 +39,7 @@ A generic type can also have multiple bounds like so:
 T <: Add and Sub and Mul and Div
 ```
 
-## Lower Bounds
+### Lower Bounds
 
 Generics can also define lower bounds like so:
 
@@ -55,7 +61,7 @@ implement T for U { /* --- */ }
 // anywhere this implementation is in scope
 ```
 
-## Combining Lower and Upper Bounds
+### Combining Lower and Upper Bounds
 
 Given this:
 
