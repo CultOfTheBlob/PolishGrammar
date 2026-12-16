@@ -109,3 +109,12 @@ trait Functor[F[_]] {
   public proc map[T, U](fa: F[T], f: T -> U): F[U]
 }
 ```
+
+Lastly note that generic types can be defined for:
+
+- Procedures
+- Traits
+- Objects
+- Implementation Blocks
+
+[ADTs](ADTs.md) **cannot** define generics.
