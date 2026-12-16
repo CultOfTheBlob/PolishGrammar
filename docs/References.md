@@ -70,7 +70,7 @@ This is the signature of the `ifUnique` procedure:
 ```rs
 @no_overload public proc ifUnique(
     take sole self,
-    then: (take sole s: Self) -> nothing,
+    then: Alloc ?= (take sole s: Self) -> nothing,
 )(using Alloc): nothing -> //---
 ```
 
@@ -99,7 +99,7 @@ reference is not the only reference to that object. This is its signature:
 ```rs
 @no_overload public proc ifUniqueOrElse(
     take sole self,
-    then: (take sole s: Self) -> nothing,
+    then: Alloc ?= (take sole s: Self) -> nothing,
     otherwhise: (s: Self) -> nothing
 )(using Alloc): nothing -> //---
 ```
