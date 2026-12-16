@@ -119,12 +119,12 @@ object Player {
             self.health -= damage
             if self.health == 0 then self.state = .Dead
         }
-        .Dead => println("Player died!")
+        .Dead => @debug("Player died!")
     }
 
     public proc moveTo(mut self, position: [2]f32): nothing -> self.state match {
         .Alive => self.position = position,
-        .Dead => println("Too dead to move!")
+        .Dead => @debug("Too dead to move!")
     }
 }
 ```
@@ -181,8 +181,8 @@ mono object Game {
     }
 
     public proc printState()(using Io): nothing -> state match {
-        .Played => println("Game is playing"),
-        .Paused => println("Game is paused"),
+        .Played => @debug("Game is playing"),
+        .Paused => @debug("Game is paused"),
         .Loading(level) => {
             let level := level match => {
                 .Tuturial => "tutorial",
@@ -190,7 +190,7 @@ mono object Game {
                 .FinalBoss => "final boss"
             }
 
-            println(@s"Game is loading $level")
+            @debug(@s"Game is loading $level")
         }
     }
 
