@@ -2,7 +2,7 @@
 
 ## Unions
 
-Polish does not support named unions as [sum types](ADTs.md) already achieve
+Polish does not support named unions as [sum types](ADTs.md#sum-types) already achieve
 that functionality and are more versatile. However anonymous unions are defined
 with the `|` operator:
 
@@ -51,7 +51,7 @@ This is an actual use case for an intersection type:
 proc addAndSubtract(mut n: Sum & Sub): nothing -> {
     n = n + 8
     n = n - 4
-} // this procedure can take any type that implements both the `Sum` and `Sub` [traits](Traits.md)
+} // this procedure can take any type that implements both the `Sum` and `Sub` traits
 
 // like this:
 let a := addAndSubtract(12) // 16
