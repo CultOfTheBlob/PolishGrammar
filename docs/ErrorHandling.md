@@ -48,9 +48,9 @@ proc doThings(string: String): Result[String] -> {
 
 ## Error Trait
 
-The error trait can only be implemented on [sum types](ADTs.md) using the
-`@error` macro. Any `Error` also implements `Into[String]`, a custom string can
-be provided for each variant like so:
+The error trait can only be implemented on [sum types](ADTs.md#sum-types) using
+the `@error` macro. Any `Error` also implements `Into[String]`, a custom string
+can be provided for each variant like so:
 
 ```rs
 let ConnectionError :: @error sum {
