@@ -6,12 +6,12 @@
 let powerLevel := 8999
 
 if powerLevel > 9000 then {
-    println("ITS OVER NINE THOUSAND!!!")
+    @debug("ITS OVER NINE THOUSAND!!!")
 }
 else if then powerLevel <= 9000 && powerLevel > 4000 then {
-    println("Ok you can fight nappa")
+    @debug("Ok you can fight nappa")
 }
-else println("well this is a bit awkward..")
+else @debug("well this is a bit awkward..")
 
 // the above code is valid, however since if conditions are expressions,
 // it can be better written as such
@@ -24,7 +24,7 @@ else if then powerLevel <= 9000 && powerLevel > 4000 then {
 }
 else "well this is a bit awkward.."
 
-println(response)
+@debug(response)
 ```
 
 Conditional Expressions can match to patterns like so:
@@ -33,12 +33,12 @@ Conditional Expressions can match to patterns like so:
 let maybeString: Maybe[String] = Some::("this is a string")
 
 if let Some(s) := maybeString then {
-    println(@s"whoa the string was: $s")
+    @debug(@s"whoa the string was: $s")
 }
 
 // here the type of `s` is `Some[String]`. it can be specified like so:
 if let Some(s): Some[String] = maybeString then {
-    println(@s"whoa the string was: $s")
+    @debug(@s"whoa the string was: $s")
 }
 ```
 
@@ -48,9 +48,9 @@ Patterns can also have else conditions.
 let either: Either[String, int] = Right::(4)
 
 if let Left(s) := either then {
-    println(@s"the string was $s")
+    @debug(@s"the string was $s")
 } else if let Right(i) := either then {
-    println(@s"the integer was $i")
+    @debug(@s"the integer was $i")
 }
 // in this specific scenarion using a `match` would be better
 
@@ -78,7 +78,7 @@ proc stringLength(in: Maybe[String]): int -> {
 Here is a basic for loop that loops 10 times:
 
 ```rust
-loop for i <- 0..10 do println(i)
+loop for i <- 0..10 do @debug(i)
 // the expression p <- e generates a binding of p for each iteration of e
 ```
 
@@ -91,7 +91,7 @@ let Height :: 1080
 loop
     for x <- Width
     for y <- Height
-do println("position: [$x $y]")
+do @debug("position: [$x $y]")
 ```
 
 Loops can also contain guards:
@@ -100,13 +100,13 @@ Loops can also contain guards:
 loop
     for i <- 1..10
     if i % 2 == 0
-do println(i)
+do @debug(i)
 ```
 
 Generators are not required in a loop.
 
 ```rust
-loop do println("This is an infinite loop")
+loop do @debug("This is an infinite loop")
 // the above loops infinitely
 // gaurds can be added like so:
 
@@ -168,11 +168,11 @@ the scope its in.
 
 ```rust
 {
-    println("start of scope")
-    defer println("1")
-    defer println("2")
-    defer println("3")
-    println("end of scope")
+    @debug("start of scope")
+    defer @debug("1")
+    defer @debug("2")
+    defer @debug("3")
+    @debug("end of scope")
 }
 // prints:
 // "start of scope"
@@ -242,25 +242,25 @@ let a: String | int = i match {
 // cannot shadow constants that are in scope
 let N :: 42
 let a := i match {
-    0 => println("1"),
-    1 => println("2"),
-    N => println("42"), // this case matches when i == N
-    n => println(@s"You gave me: $n")
+    0 => @debug("1"),
+    1 => @debug("2"),
+    N => @debug("42"), // this case matches when i == N
+    n => @debug(@s"You gave me: $n")
 }
 
 // match expressions can also include guards like loops
 let a := i match {
-    1 => println("one, a lonely number"),
-    x if x == 2 || x == 3 => println("two’s company, three’s a crowd"),
-    x if x > 3 => println("4+, that’s a party"),
-    _ => println("i’m guessing your number is zero or less")
+    1 => @debug("one, a lonely number"),
+    x if x == 2 || x == 3 => @debug("two’s company, three’s a crowd"),
+    x if x > 3 => @debug("4+, that’s a party"),
+    _ => @debug("i’m guessing your number is zero or less")
 }
 
 // multiple patterns can be grouped into one case
 let a := i match
-  1 | 3 | 5 | 7 | 9 => println("odd"),
-  2 | 4 | 6 | 8 | 10 => println("even"),
-  _ => println("some other number")
+  1 | 3 | 5 | 7 | 9 => @debug("odd"),
+  2 | 4 | 6 | 8 | 10 => @debug("even"),
+  _ => @debug("some other number")
 ```
 
 That was the basic syntax of the `match` keyword, however its only use is not to
@@ -269,10 +269,10 @@ can be matched with a `Range` like so:
 
 ```rust
 let a := i match {
-    a @ 0..9 => println(@s"0-9 range: $a"),
-    b @ 10..19 => println(@s"10-19 range: $b"),
-    c @ 20..29 => println(@s"20-29 range: $c"),
-    _ => println("This is an unsolved computer science problem")
+    a @ 0..9 => @debug(@s"0-9 range: $a"),
+    b @ 10..19 => @debug(@s"10-19 range: $b"),
+    c @ 20..29 => @debug(@s"20-29 range: $c"),
+    _ => @debug("This is an unsolved computer science problem")
 } // notice that Polish supports `@` bindings,
   // they allow you to define a binding matched to a specific pattern
   // and use it later
@@ -309,11 +309,11 @@ let player := Player.Alive {
 }
 
 player match {
-    .Dead => println("player has a skill issue"),
-    .Alive(_, _, .None) => println("player got gud"),
-    .Alive(_, _, .Speed | .Strength) => println("powerups are cheating!!!"),
-    .Alive(health, _, _) if health < 10 => println("I'm at the edge of my seat"),
-    .Alive(_) => println("I can't think of more things to say")
+    .Dead => @debug("player has a skill issue"),
+    .Alive(_, _, .None) => @debug("player got gud"),
+    .Alive(_, _, .Speed | .Strength) => @debug("powerups are cheating!!!"),
+    .Alive(health, _, _) if health < 10 => @debug("I'm at the edge of my seat"),
+    .Alive(_) => @debug("I can't think of more things to say")
 }
 ```
 
@@ -328,12 +328,12 @@ let Direction :: sum {
 let overcomplicatedUnion: String | int | Either[Direction, Array[int]] = Right::(Array::(1, 2, 3))
 
 overcomplicatedUnion match {
-    s: String => println(@s"Sonic says: $s"),
-    i: int => println(@s"this is bad joke number: $i"),
-    Left(.North) => println("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.East) => println("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.South) => println("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.West) => println("if we keep going north we're gonna fall of the edge of the earth"),
-    Right(array) => println(@s"oooh scary numbers: $array")
+    s: String => @debug(@s"Sonic says: $s"),
+    i: int => @debug(@s"this is bad joke number: $i"),
+    Left(.North) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
+    Left(.East) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
+    Left(.South) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
+    Left(.West) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
+    Right(array) => @debug(@s"oooh scary numbers: $array")
 }
 ```
