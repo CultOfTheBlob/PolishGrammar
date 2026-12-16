@@ -127,7 +127,8 @@ Async  // performing asynchronous operations
 ```
 
 All of these types implement `Effect`. Any procedure that takes a subtype of
-`Effect` as a context parameter is considered impure.
+`Effect` as a context parameter is considered impure. The `Effect` trait has no
+members and is simply a marker trait.
 
 ## Variadic Parameters
 
