@@ -186,9 +186,8 @@ the same name.
 
 ## Methods
 
-A method in Polish, is simply a procedure that takes an instance of a type as
-its first parameter. Methods can be declared in [`impl` blocks](ADTs.md),
-objects, and [traits](Traits.md).
+A method in Polish, is simply a procedure that takes an instance of the type it
+is defined on, as its first parameter.
 
 ```rust
 let Vector3 :: type [3]f32
@@ -235,7 +234,7 @@ Polish supports special characters in procedure names, for example `+` is
 actually a procedure with a signature like this:
 
 ```rust
-// this procedure is part of the `Add` [trait](Traits.md)
+// this procedure is part of the `Add` trait
 proc +[T](self, rhs: T): nothing
 
 // which means this is just calling the add procedure of `a` on `b`
