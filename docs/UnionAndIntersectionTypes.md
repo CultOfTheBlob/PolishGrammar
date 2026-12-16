@@ -14,9 +14,9 @@ stringOrInt = "some other string"
 
 proc f(t: String | int): nothing -> {
     t match {
-        s: String => println(@s"was this your string: $s"),
-        i: int if i == 16 => println(@s"What a wonderful number $i is")
-        i: int => println(@s"$i isn't a very good number is it?")
+        s: String => @debug(@s"was this your string: $s"),
+        i: int if i == 16 => @debug(@s"What a wonderful number $i is")
+        i: int => @debug(@s"$i isn't a very good number is it?")
     }
 }
 ```
