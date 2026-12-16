@@ -24,7 +24,7 @@ object Player {
     let public field attackDamage: u8
 }
 // note that fields in objects cannot be `protected` because objects cannot
-// inherit from eachother, but the `protected` access modifier is available in [traits](Traits.md)
+// inherit from eachother, but the `protected` access modifier is available in traits
 
 // all objects need explicit constructor procedures
 // it can be defined like so:
