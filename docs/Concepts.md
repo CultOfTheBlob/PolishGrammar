@@ -16,3 +16,4 @@
 - [Generics](Generics.md)
 - [Type Rules](TypeRules.md)
 - [Error Handling](ErrorHandling.md)
+- [Modules](Modules.md)
