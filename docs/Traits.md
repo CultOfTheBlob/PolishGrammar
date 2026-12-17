@@ -262,6 +262,8 @@ sealed object Player {
 // this object cannot be extended with external implementations
 ```
 
+Note that an object annotated with the `final` keyword cannot have external implementations.
+
 ## Sealed Traits
 
 Sealed traits are traits that can only be implemented in the same module as the
