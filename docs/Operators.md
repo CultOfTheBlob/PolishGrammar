@@ -29,30 +29,27 @@ by implementing the relevant traits.
 ~     bitwise xor            `T <: BitwiseXor`
 &     bitwise and            `T <: BitwiseAnd`
 &~    bitwise and-not        `T <: BitwiseAndNot`
-<<    left shift             int where @ >= 0
->>    right shift            int where @ >= 0
+<<    left shift             `T <: LeftShift
+>>    right shift            `T <: RightShift`
 ```
 
 all of the above are saturating operators which means that when applied to `T`,
 they clamp to the maximum and minimum possible values of `T` to avoid
-overflowing. Checked versions of these operators are accessible by suffixing `?`
+overflowing. Checked versions of these operators are accessible by prefixing `?`
 to the operator, Checked operators return a `Maybe[T]` instead of overflowing.
 
 ```rust
 let a: u8 = 255
 let b: u8 = a + 1 // 255
-let b: Maybe[u8] = a +? 1 // None
+let b: Maybe[u8] = a ?+ 1 // None
 ```
 
-Similar to checked operators, wrapping operators can be achieved with a `!` suffix:
+Similar to checked operators, wrapping operators can be achieved with a `!` prefix:
 
 ```rust
 let a: u8 = 255
-let b: u8 = a +! 1 // 0
+let b: u8 = a !+ 1 // 0
 ```
-
-The checked and wrapped variations of these procedures are implemented on any
-type that implements `Max` and `Min` alongside the relevant [traits](Traits.md).
 
 ## Comparison Operators
 
