@@ -27,13 +27,16 @@ let someNumber: u64 = 12
 // this line will result in a compile time error
 // this is due to the type of `someNumber` being `u64`
 // when `Natural` expects a `u64 where @ > 0`
-let naturalNumber := Natural { nat }
+let naturalNumber := Natural { someNumber }
+
+let a: i32 = 4
+let b: i64 = a
 
 if let nat := someNumber > 0 then {
     // here the type of `nat` is `u64 where @ > 0`
     // that means we can now use it to instantiate a new `Natural`
 
-    let naturalNumber := Natural nat
+    let naturalNumber := Natural { nat }
 }
 ```
 
