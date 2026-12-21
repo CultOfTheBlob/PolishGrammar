@@ -74,3 +74,46 @@ proc f(x: int): int -> x * 2
 
 let a := apply 4 f // 8
 ```
+
+## Closures
+
+Procedure literals can also act as closures and capture values. To capture a
+value it must be specified like so:
+
+```rs
+let j := 4
+let f := |j| (i: int): int -> i * j
+```
+
+Here since `j` implements `Copy` its value is copied and used in the closure.
+
+```rs
+let s := "Hello, world!"
+let f := |s| (): int -> s len
+```
+
+Here since `s` implements `Ref` a reference to its underlying value is copied
+and used in the closure. So if `s` is mutated the closure will reflect that.
+
+```rs
+let mut s := "Hello, world!"
+let f := |s| (): int -> s len
+
+f() // 13
+s = "Thirteen is a below average number"
+f() // 34
+```
+
+If `f` needs to mutate `s` it can capture a mutable reference to `s` like so:
+
+```rs
+let s := "Hello, world!"
+let f := |mut s| (): int -> {
+    s = "some string"
+    s len
+}
+
+s len // 13
+f()   // 11
+s len // 13
+```
