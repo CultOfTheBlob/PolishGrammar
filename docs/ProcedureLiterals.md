@@ -38,18 +38,6 @@ let a := apply 4 f // 8
 // when it is assigned to a let binding
 ```
 
-Note that the compiler tries to infer the type of an expression as a procedure
-literal, only as a last resort. For example:
-
-```rust
-(x) -> x * 2
-// this expression is only evaluated as a procedure literal if
-// it is being passed to a binding that expects one
-// otherwise it is evaluated as calling the `->` procedure of `x` and
-// passing `x * 2` as its first parameter
-// in this case that would construct a tuple
-```
-
 Procedure literals support all the syntax that procedures do like so:
 
 ```rust
