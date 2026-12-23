@@ -4,7 +4,7 @@ Procedure literals are anonymous procedures that can be passed to other
 procedures and assigned to let bindings.
 
 ```rust
-proc apply(x: int, f: int -> int): int -> f(x)
+proc apply(x: int, f: int -> int): int -> f x
 // this procedure takes an argument `f`,
 // the type of which is a procedure that takes an int and returns an int
 // `f` can be used like any othe procedure within the the body of `apply`
@@ -32,7 +32,7 @@ let f := (x: int): int -> x * 2
 let a := apply 4 f // 8
 
 // the type of `f` can be manually supplied to regain the simpler syntax:
-let f : int -> int = _ * 2
+let f: int -> int = _ * 2
 let a := apply 4 f // 8
 // however it is always better to write out a procedure literals full signature
 // when it is assigned to a let binding
@@ -41,10 +41,10 @@ let a := apply 4 f // 8
 Procedure literals support all the syntax that procedures do like so:
 
 ```rust
-let f: Alloc ?= (take sole String, mut Array) -> Maybe[[2]f32 | [2]i32] = //---
-// this procedure takes a contextual parameter of type `Alloc`
-// it takes the `sole` reference to a `String` that will be invalid after its execution
+let f: (take sole String, mut Array)(Alloc) -> Maybe[[2]f32 | [2]i32] = //---
+// this procedure takes the `sole` reference to a `String` that will be invalid after its execution
 // it takes a mutable reference to an `Array`
+// it takes a contextual parameter of type `Alloc`
 // and returns a type that contains two `f32`'s or two `i32`'s, or returns nothing
 // I have no idea what this procedure does, but it definitely does something
 
@@ -56,7 +56,7 @@ Note that procedures that conform to the signature of an expected procedure
 literal can be passed in instead, for example:
 
 ```rust
-proc apply(x: int, f: int -> int): int -> f(x)
+proc apply(x: int, f: int -> int): int -> f x
 
 proc f(x: int): int -> x * 2
 
@@ -105,3 +105,21 @@ s len // 13
 f()   // 11
 s len // 13
 ```
+
+Closures must always be called with parenthesis as they rely on external state.
+To mark a type as a closure instead of a procedure literal the `<*>`
+keyword can be used.
+
+```rs
+proc call(f: <*> () -> int): int -> f()
+
+let mut s := "Hello, world!"
+let f := |s| (): int -> s len
+
+call f // 13
+s = "Thirteen is a below average number"
+call f // 34
+```
+
+Procedure literals are treated as subtypes of closures so they can be passed
+where a closure is expected.
