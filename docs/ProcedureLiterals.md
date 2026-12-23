@@ -107,11 +107,10 @@ s len // 13
 ```
 
 Closures must always be called with parenthesis as they rely on external state.
-To mark a type as a closure instead of a procedure literal the `<*>`
-keyword can be used.
+A procedure literal can be marked as a closure like so:
 
 ```rs
-proc call(f: <*> () -> int): int -> f()
+proc call(f: |_| () -> int): int -> f()
 
 let mut s := "Hello, world!"
 let f := |s| (): int -> s len
