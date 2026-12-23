@@ -88,7 +88,7 @@ To import the [implementations](Traits.md#external-implementations) defined in a
 module the `@impls` macro can be used.
 
 All the public members of a module (except its implementations) can be imported
-using the `*` wildcard import.
+using the `_` wildcard import.
 
 ```rs
 // project/src/main.pol
@@ -167,7 +167,7 @@ import utils::string with { @impls }
 
 ```rust
 // project/src/utils/string.pol
-public { super::* } module string
+public { super::_ } module string
 // super is relative path to the directory that contains the current modules directory
 
 public implement String {
@@ -194,7 +194,7 @@ import utils::string with { @impls }
 
 ```rust
 // project/src/utils/string.pol
-public { project::* } module string
+public { project::_ } module string
 // super is relative path to the directory that contains the current modules directory
 
 public implement String {
