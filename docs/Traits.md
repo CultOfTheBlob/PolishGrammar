@@ -161,11 +161,11 @@ trait Area requires Radius {
 
 
 object Rectangle implements Area and Height and Width {
-    //---
+    ???
 }
 
 object Square implements Area and Height and Width {
-    //---
+    ???
 }
 
 object Circle implements Area and Radius {
@@ -257,7 +257,7 @@ keyword can be used like so:
 
 ```rust
 sealed object Player {
-    //---
+    ???
 }
 // this object cannot be extended with external implementations
 ```
