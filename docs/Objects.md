@@ -7,7 +7,7 @@ differences.
 ```rust
 // this is how a basic object is defined:
 object Player {
-    //---
+    ???
 }
 // all objects require a body
 
@@ -33,14 +33,14 @@ object Player {
     let public field attackDamage: u8
 
     @constructor proc new(): Player -> {
-        //---
+        ???
     }
 }
 // the `@constructor` attribute marks this procedure as the objects constructor
 // its requirements are that the procedure must be named `new`, be public,
 // and that its return type must include an instance of the object in some form
 // so this is valid for example:
-@constructor public proc new(): Maybe[Player] -> //---
+@constructor public proc new(): Maybe[Player] -> ???
 
 // the body of a constructor method might look something like this:
 object Player {
@@ -57,7 +57,7 @@ object Player {
 
 // this is its signature in this case:
 @[requires(constructor), no_overload]
-proc init(health: u8, attackDamage: u8)(using Alloc): Player -> //---
+proc init(health: u8, attackDamage: u8)(using Alloc): Player -> ???
 // this procedure requires to be called in a block
 // marked by the `@constructor` attribute
 // this procedure cannot be overloaded
@@ -86,7 +86,7 @@ object Player {
 // this is the signature of the destroy procedure defined in the Allocator module:
 @require(destructor) public proc destroy[T <: Ref](
     object: take sole T
-)(using Alloc): nothing -> //---
+)(using Alloc): nothing -> ???
 
 // having explicit constructors and destructors allows for
 // arbitrary code execution when initializing and destroying objects
