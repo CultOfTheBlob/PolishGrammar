@@ -32,7 +32,7 @@ let string: String = "some string"
 
 // currently the `string` binding is the only reference to this object
 
-string.ifUnique(take sole s -> @debug("this reference is unique"))
+string.ifUnique(s -> @debug("this reference is unique"))
 // prints: "this reference is unique"
 ```
 
@@ -42,11 +42,11 @@ let secondRefToString: String = string
 
 // currently the `string` binding is not the only reference to this object
 
-string.ifUnique(take sole s -> {
+string.ifUnique(s -> {
     @debug("this reference is unique"))
 } // closure does not execute
 
-secondRefToString.ifUnique(take sole s -> {
+secondRefToString.ifUnique(s -> {
     @debug("this reference is unique"))
 } // same here
 ```
@@ -60,7 +60,7 @@ secondRefToString.revoke()
 // this binding is no longer a usable in this scope
 
 // now string is the only reference to the object so:
-string.ifUnique(take sole s -> {
+string.ifUnique(s -> {
     @debug("this reference is unique"))
 } // prints: "this reference is unique"
 ```
@@ -69,8 +69,8 @@ This is the signature of the `ifUnique` procedure:
 
 ```rs
 @no_overload public proc ifUnique(
-    take sole self,
-    then: Alloc ?= (take sole s: Self) -> nothing,
+    take self,
+    then: (sole s: Self)(Alloc) -> nothing,
 )(using Alloc): nothing -> //---
 ```
 
@@ -92,14 +92,20 @@ This is the `revoke` procedures signature:
 
 This procedure has no body.
 
-The `ifUniqueOrElse` procedure works similarly to the `ifUnique` procedure but
-takes a second [procedure literal](ProcedureLiterals.md) in case the given
-reference is not the only reference to that object. This is its signature:
+The `isUnique` works similarly to `isUnique` but allows for code execution when
+the reference is not unique.
 
 ```rs
-@no_overload public proc ifUniqueOrElse(
-    take sole self,
-    then: Alloc ?= (take sole s: Self) -> nothing,
-    otherwhise: (s: Self) -> nothing
-)(using Alloc): nothing -> //---
+let string := "some string"
+
+string.isUnique() match {
+    s: sole String => s.drop(),
+    String => @debug("This reference is not unique")
+}
+```
+
+This is the signature of the `isUnique` procedure:
+
+```rs
+@no_overload public proc isUnique(take self): sole Self | Self -> //---
 ```
