@@ -18,12 +18,12 @@ by implementing the relevant traits.
 ### Binary
 
 ```rust
-+     sum                    `T <: Sum`
--     subtraction            `T <: Sub`
-*     multiplication         `T <: Mul`
-/     division               `T <: Div`
-%     modulo (truncated)     `T: Mod`
-%%    remainder (floored)    `T: Rem`
++     summation              `T <: Summation`
+-     subtraction            `T <: Subtraction`
+*     multiplication         `T <: Multiplication`
+/     division               `T <: Division`
+%     modulo (truncated)     `T <: Modulo`
+%%    remainder (floored)    `T <: Remainder`
 
 |     bitwise or             `T <: BitwiseOr`
 ~     bitwise xor            `T <: BitwiseXor`
@@ -54,12 +54,12 @@ let b: u8 = a !+ 1 // 0
 ## Comparison Operators
 
 ```rust
-==    equal                           T <: Eq
-!=    not equal                       T <: Neq
-<     less                            T <: Ord
-<=    less or equal                   T <: Eq and Ord
->     greater                         T <: Ord
->=    greater or equal                T <: Eq and Ord
+==    equal                           T <: Equality
+!=    not equal                       T <: NonEquality
+<     less                            T <: Order
+<=    less or equal                   T <: Equality and Order
+>     greater                         T <: Order
+>=    greater or equal                T <: Equality and Order
 &&    short-circuiting logical and    bool
 ||    short-circuiting logical or     bool
 ```
