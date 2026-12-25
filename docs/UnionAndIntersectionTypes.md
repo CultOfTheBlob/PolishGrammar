@@ -32,12 +32,12 @@ let mut stringAndInt: String & int
 // this type would be `never` and `never` has no valid instances so this
 // results in a compile time error
 
-proc takesStringAndInt(input: String & int): nothing -> //---
+proc takesStringAndInt(input: String & int): nothing -> ???
 // this procedure is valid and does not result in a compile time error,
 // however to call it an instance of `never` must be passed to it,
 // and since no valid instances of `never` exist calling this procedure impossible
 
-proc neverReturns(): never -> //---
+proc neverReturns(): never -> ???
 
 takesStringAndInt neverReturns
 // this is also valid, however since `neverReturns` can never return
