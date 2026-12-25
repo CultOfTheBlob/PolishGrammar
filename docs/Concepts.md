@@ -16,4 +16,5 @@
 - [Generics](Generics.md)
 - [Type Rules](TypeRules.md)
 - [Error Handling](ErrorHandling.md)
+- [Contextual Abstractions](ErrorHandling.md)
 - [Modules](Modules.md)
