@@ -70,7 +70,7 @@ This is the signature of the `ifUnique` procedure:
 ```rs
 @no_overload public proc ifUnique(
     take self,
-    then: (sole s: Self)(Alloc) -> nothing,
+    then: (sole s: Self) ?= Alloc -> nothing,
 )(using Alloc): nothing -> ???
 ```
 
@@ -107,5 +107,5 @@ string.isUnique() match {
 This is the signature of the `isUnique` procedure:
 
 ```rs
-@no_overload public proc isUnique(take self): sole Self | Self -> ???
+@no_overload public proc isUnique(take self)(using Alloc): sole Self | Self -> ???
 ```
