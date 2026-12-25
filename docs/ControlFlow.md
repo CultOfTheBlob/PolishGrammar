@@ -110,7 +110,7 @@ loop do @debug("This is an infinite loop")
 // the above loops infinitely
 // gaurds can be added like so:
 
-loop if !shouldTerminate do //---
+loop if !shouldTerminate do ???
 ```
 
 Thus Polish has no while keyword.
