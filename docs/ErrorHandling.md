@@ -25,14 +25,14 @@ The `!` symbol can be placed after the name of a procedure that returns a
 error or not.
 
 ```rs
-let result: Result[int] = strigLength! "hello"
+let result: Result[int] = stringLength! "hello"
 ```
 
 The caller can now manage unwrapping the result in any way they want.
 
 ## Returning On Error
 
-The `?` symbol can be placed after the name of a procedure that returns a
+The `?` operator can be placed after the name of a procedure that returns a
 `Result` to indicate that, if the procedure returns an `Err`, the caller wants
 to return that `Err` immediately.
 
@@ -43,6 +43,14 @@ proc doThings(string: String): Result[String] -> {
     let length: int = stringLength? string
 
     Ok::(@s"No errors here, the string was $length characters long")
+}
+```
+
+The `?` operator is available to all types that implement `Unwrap` such as `Maybe`.
+
+```rs
+proc getFirst(array: Array[String]): Maybe[String] -> {
+    array at? 0
 }
 ```
 
