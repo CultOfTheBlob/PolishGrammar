@@ -101,7 +101,7 @@ contextually available at its call site. To make this more clear, here's the
 signature for the `println` procedure:
 
 ```rust
-proc println[T <: ToString](arg: T)(using Io): nothing -> //---
+proc println[T <: ToString](arg: T)(using Io): nothing -> ???
 // println requires that an instance of Io is
 // available in the context of its call site
 
@@ -150,7 +150,7 @@ proc doSomethingReallyComplicated(
     bs: ..int,
     c: int,
     ds: ..int,
-): int -> //---
+): int -> ???
 
 let x := doSomethingReallyComplicated (0) (1, 2, 3) (4) (5, 6, 7)
 
@@ -160,7 +160,7 @@ proc doSomethingEvenMoreComplicated(
     bs: ..int,
     c: int,
     ds: ..int,
-)(using Io): nothing -> //---
+)(using Io): nothing -> ???
 
 // it can be called like so:
 doSomethingEvenMoreComplicated(0, (1, 2, 3), 4, (5, 6, 7))
@@ -251,10 +251,10 @@ one and only instances of the above side effect parameters. The main procedure
 must be denoted with the `@main` attribute like so:
 
 ```rust
-@main proc main(): nothing -> //---
+@main proc main(): nothing -> ???
 // the name of this prcedure must be "main"
 // note that here the @main attribute hides the context parameters of this procedure
 
 // if explicitly written out its signature would look like this:
-@main proc main()(using Io, Fs, Alloc, Thread, Async): nothing -> //---
+@main proc main()(using Io, Fs, Alloc, Thread, Async): nothing -> ???
 ```
