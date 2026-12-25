@@ -41,7 +41,7 @@ let a := apply 4 f // 8
 Procedure literals support all the syntax that procedures do like so:
 
 ```rust
-let f: (take sole String, mut Array)(Alloc) -> Maybe[[2]f32 | [2]i32] = ???
+let f: (take sole String, mut Array) ?= Alloc -> Maybe[[2]f32 | [2]i32] = ???
 // this procedure takes the `sole` reference to a `String` that will be invalid after its execution
 // it takes a mutable reference to an `Array`
 // it takes a contextual parameter of type `Alloc`
