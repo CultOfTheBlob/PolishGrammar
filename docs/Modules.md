@@ -27,7 +27,7 @@ module main
 @main proc main(): nothing -> ()
 
 module utils {
-    public proc trim(s: String): String -> //---
+    public proc trim(s: String): String -> ???
 }
 ```
 
@@ -45,7 +45,7 @@ let StringUtils :: import string_utils
 }
 
 module string_utils {
-    public proc trim(s: String): String -> //---
+    public proc trim(s: String): String -> ???
 }
 ```
 
@@ -62,7 +62,7 @@ let StringUtils :: import string_utils with { trim }
 }
 
 module string_utils {
-    public proc trim(s: String): String -> //---
+    public proc trim(s: String): String -> ???
 }
 ```
 
@@ -80,7 +80,7 @@ import string_utils with { trim }
 }
 
 module string_utils {
-    public proc trim(s: String): String -> //---
+    public proc trim(s: String): String -> ???
 }
 ```
 
@@ -102,7 +102,7 @@ import string_utils with { @impls }
 
 module string_utils {
     public implement String {
-        public proc trim(self): Self -> //---
+        public proc trim(self): Self -> ???
     }
 }
 ```
@@ -125,7 +125,7 @@ import string_utils with { @impls }
 module string_utils
 
 public implement String {
-    public proc trim(self): Self -> //---
+    public proc trim(self): Self -> ???
 }
 ```
 
@@ -147,7 +147,7 @@ import utils::string with { @impls }
 public module string
 
 public implement String {
-    public proc trim(self): Self -> //---
+    public proc trim(self): Self -> ???
 }
 ```
 
@@ -171,7 +171,7 @@ public { super::_ } module string
 // super is relative path to the directory that contains the current modules directory
 
 public implement String {
-    public proc trim(self): Self -> //---
+    public proc trim(self): Self -> ???
 }
 ```
 
@@ -198,6 +198,6 @@ public { project::_ } module string
 // super is relative path to the directory that contains the current modules directory
 
 public implement String {
-    public proc trim(self): Self -> //---
+    public proc trim(self): Self -> ???
 }
 ```
