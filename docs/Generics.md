@@ -19,14 +19,14 @@ an instance of `Add` exists for `T` in the current scope. Given `T <: U` these
 can all be passed as `T`:
 
 ```rs
-trait U { /* --- */ }
+trait U { ??? }
 
-object T implements U { /* --- */ }
+object T implements U { ??? }
 // anywhere this object is in scope
 
-let T :: type /* --- */
+let T :: type ???
 
-implement U for T { /* --- */ }
+implement U for T { ??? }
 // anywhere this implementation is in scope
 ```
 
@@ -50,14 +50,14 @@ T >: U
 Here T is a supertype of U, so given `T >: U` these can all be passed as `T`:
 
 ```rs
-trait T { /* --- */ }
+trait T { ??? }
 
-object U implements T { /* --- */ }
+object U implements T { ??? }
 // anywhere this object is in scope
 
-let U :: type /* --- */
+let U :: type ???
 
-implement T for U { /* --- */ }
+implement T for U { ??? }
 // anywhere this implementation is in scope
 ```
 
@@ -72,9 +72,9 @@ V >: T <: U
 This means that `T` is a subtype of `U` and a supertype of `V`.
 
 ```rs
-trait U { /* --- */ }
-trait T requires U { /* --- */ }
-object V implements T and U { /* --- */ }
+trait U { ??? }
+trait T requires U { ??? }
+object V implements T and U { ??? }
 ```
 
 ## Variance
