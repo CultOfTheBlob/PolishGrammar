@@ -56,11 +56,10 @@ object Player {
 // the init procedure is a private procedure generated automatically for every object
 
 // this is its signature in this case:
-@[requires(constructor), no_overload]
+@[requires(constructor)]
 proc init(health: u8, attackDamage: u8)(using Alloc): Player -> ???
 // this procedure requires to be called in a block
 // marked by the `@constructor` attribute
-// this procedure cannot be overloaded
 
 // objects also need an explicit destructor method like this:
 object Player {
