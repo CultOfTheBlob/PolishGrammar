@@ -8,7 +8,7 @@ by implementing the relevant traits.
 
 ### Unary
 
-```rust
+```rs
 +                          is 0 + x
 -    negation              is 0 - x
 ~    bitwise complement    is m ~ x where m = "all bits set to 1" for unsigned x
@@ -17,7 +17,7 @@ by implementing the relevant traits.
 
 ### Binary
 
-```rust
+```rs
 +     summation              `T <: Summation`
 -     subtraction            `T <: Subtraction`
 *     multiplication         `T <: Multiplication`
@@ -38,7 +38,7 @@ they clamp to the maximum and minimum possible values of `T` to avoid
 overflowing. Checked versions of these operators are accessible by prefixing `?`
 to the operator, Checked operators return a `Maybe[T]` instead of overflowing.
 
-```rust
+```rs
 let a: u8 = 255
 let b: u8 = a + 1 // 255
 let b: Maybe[u8] = a ?+ 1 // None
@@ -46,14 +46,14 @@ let b: Maybe[u8] = a ?+ 1 // None
 
 Similar to checked operators, wrapping operators can be achieved with a `!` prefix:
 
-```rust
+```rs
 let a: u8 = 255
 let b: u8 = a !+ 1 // 0
 ```
 
 ## Comparison Operators
 
-```rust
+```rs
 ==    equal                           T <: Equality
 !=    not equal                       T <: NonEquality
 <     less                            T <: Order
@@ -66,7 +66,7 @@ let b: u8 = a !+ 1 // 0
 
 ## Logical Operators
 
-```rust
+```rs
 &&    conditional AND    a && b  is "b if a else false"
 ||    conditional OR     a || b  is "true if a else b"
 !     NOT                !a      is "not a"
@@ -74,7 +74,7 @@ let b: u8 = a !+ 1 // 0
 
 ## Compound Binary Operators
 
-```rust
+```rs
 +=     sum and assign                    a += b   is a = a + b
 -=     subtraction and assign            a -= b   is a = a - b
 *=     multiplication and assign         a *= b   is a = a * b
