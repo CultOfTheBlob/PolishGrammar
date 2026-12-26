@@ -87,12 +87,6 @@ let interpolatedString :: @s"$name will be ${age + 1} years old next year"
 // full expressions can be interpolated using {}
 ```
 
-String literals are simply syntax sugar for creating a new `String` object like so:
-
-```rs
-let string := String::("Hello, world!")
-```
-
 ## Zero-sized Types
 
 ### Nothing
