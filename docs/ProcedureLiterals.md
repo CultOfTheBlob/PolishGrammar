@@ -3,7 +3,7 @@
 Procedure literals are anonymous procedures that can be passed to other
 procedures and assigned to let bindings.
 
-```rust
+```rs
 proc apply(x: int, f: int -> int): int -> f x
 // this procedure takes an argument `f`,
 // the type of which is a procedure that takes an int and returns an int
@@ -40,7 +40,7 @@ let a := apply 4 f // 8
 
 Procedure literals support all the syntax that procedures do like so:
 
-```rust
+```rs
 let f: (take sole String, mut Array) ?= Alloc -> Maybe[[2]f32 | [2]i32] = ???
 // this procedure takes the `sole` reference to a `String` that will be invalid after its execution
 // it takes a mutable reference to an `Array`
@@ -55,7 +55,7 @@ let f: (take sole String, mut Array) ?= Alloc -> Maybe[[2]f32 | [2]i32] = ???
 Note that procedures that conform to the signature of an expected procedure
 literal can be passed in instead, for example:
 
-```rust
+```rs
 proc apply(x: int, f: int -> int): int -> f x
 
 proc f(x: int): int -> x * 2
