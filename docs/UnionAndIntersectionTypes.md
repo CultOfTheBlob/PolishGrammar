@@ -48,7 +48,7 @@ takesStringAndInt neverReturns
 This is an actual use case for an intersection type:
 
 ```rust
-proc addAndSubtract(mut n: Sum & Sub): nothing -> {
+proc addAndSubtract(n: mut Sum & Sub): nothing -> {
     n = n + 8
     n = n - 4
 } // this procedure can take any type that implements both the `Sum` and `Sub` traits
