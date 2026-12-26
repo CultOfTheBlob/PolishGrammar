@@ -32,7 +32,7 @@ let string: String = "some string"
 
 // currently the `string` binding is the only reference to this object
 
-string.ifUnique(s -> @debug("this reference is unique"))
+string.ifUnique((_) -> { @debug("this reference is unique") })
 // prints: "this reference is unique"
 ```
 
@@ -42,11 +42,11 @@ let secondRefToString: String = string
 
 // currently the `string` binding is not the only reference to this object
 
-string.ifUnique(s -> {
+string.ifUnique((_) -> {
     @debug("this reference is unique"))
 } // closure does not execute
 
-secondRefToString.ifUnique(s -> {
+secondRefToString.ifUnique((_) -> {
     @debug("this reference is unique"))
 } // same here
 ```
@@ -60,7 +60,7 @@ secondRefToString.revoke()
 // this binding is no longer a usable in this scope
 
 // now string is the only reference to the object so:
-string.ifUnique(s -> {
+string.ifUnique((_) -> {
     @debug("this reference is unique"))
 } // prints: "this reference is unique"
 ```
@@ -70,14 +70,14 @@ This is the signature of the `ifUnique` procedure:
 ```rs
 @no_overload public proc ifUnique(
     take self,
-    then: (sole s: Self) ?= Alloc -> nothing,
+    then: (s: take sole Self) ?= Alloc -> nothing,
 )(using Alloc): nothing -> ???
 ```
 
 ```rust
 let string: String = "some string"
 
-string.ifUnique(take sole s -> s.drop())
+string.ifUnique(_.drop())
 // the underlying object is now destroyed and no longer exists in memory
 ```
 
@@ -99,7 +99,7 @@ the reference is not unique.
 let string := "some string"
 
 string.isUnique() match {
-    s: sole String => s.drop(),
+    s: take sole String => s.drop(),
     String => @debug("This reference is not unique")
 }
 ```
@@ -107,5 +107,5 @@ string.isUnique() match {
 This is the signature of the `isUnique` procedure:
 
 ```rs
-@no_overload public proc isUnique(take self)(using Alloc): sole Self | Self -> ???
+@no_overload public proc isUnique(take self)(using Alloc): take sole Self | Self -> ???
 ```
