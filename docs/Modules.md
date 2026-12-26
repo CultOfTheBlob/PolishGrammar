@@ -120,7 +120,7 @@ import string_utils with { @impls }
 }
 ```
 
-```rust
+```rs
 // project/src/string_utils.pol
 module string_utils
 
@@ -142,7 +142,7 @@ import utils::string with { @impls }
 }
 ```
 
-```rust
+```rs
 // project/src/utils/string.pol
 public module string
 
@@ -165,7 +165,7 @@ import utils::string with { @impls }
 }
 ```
 
-```rust
+```rs
 // project/src/utils/string.pol
 public { super::_ } module string
 // super is relative path to the directory that contains the current modules directory
@@ -192,7 +192,7 @@ import utils::string with { @impls }
 }
 ```
 
-```rust
+```rs
 // project/src/utils/string.pol
 public { project::_ } module string
 // super is relative path to the directory that contains the current modules directory
