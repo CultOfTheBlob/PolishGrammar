@@ -68,7 +68,7 @@ string.ifUnique((_) -> {
 This is the signature of the `ifUnique` procedure:
 
 ```rs
-@no_overload public proc ifUnique(
+public proc ifUnique(
     take self,
     then: (s: take sole Self) ?= Alloc -> nothing,
 )(using Alloc): nothing -> ???
@@ -87,7 +87,7 @@ time error.
 This is the `revoke` procedures signature:
 
 ```rust
-@no_overload public proc revoke(take self): nothing -> ()
+public proc revoke(take self): nothing -> ()
 ```
 
 This procedure has no body.
@@ -107,5 +107,5 @@ string.isUnique() match {
 This is the signature of the `isUnique` procedure:
 
 ```rs
-@no_overload public proc isUnique(take self)(using Alloc): take sole Self | Self -> ???
+public proc isUnique(take self)(using Alloc): take sole Self | Self -> ???
 ```
