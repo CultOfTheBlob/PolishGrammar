@@ -87,6 +87,12 @@ let interpolatedString :: @s"$name will be ${age + 1} years old next year"
 // full expressions can be interpolated using {}
 ```
 
+String literals are simply syntax sugar for creating a new `String` object like so:
+
+```rs
+let string := String::("Hello, world!")
+```
+
 ## Zero-sized Types
 
 ### Nothing
@@ -105,3 +111,36 @@ the `never` type is a zero-sized type with no valid instances. This is useful
 for procedures that never return. For example a procedure that runs in an
 infinite loop and only returns if an error occurs can have type
 `Result[never]`.
+
+## Literal Types
+
+In Polish, literals are all unique types that are subtypes of their respective type.
+
+```rs
+let a := 100
+```
+
+Here the type of `a` is `int`, however `100` is a literal type that is a subtype
+of `int` so this is valid.
+
+```rs
+let a: 100 = 100
+```
+
+This is true for all other literals including strings.
+
+```rs
+let mut keys: "SPACE" | "ENTER" | "ESC" = "ESC"
+
+// this is a compile time error:
+keys = "some other string"
+
+// this is valid:
+keys = "SPACE"
+```
+
+Some operators also have compile time variants that apply to types so this is valid:
+
+```rs
+let a: 3 + 2 = 5
+```
