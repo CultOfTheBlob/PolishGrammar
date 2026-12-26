@@ -92,7 +92,7 @@ proc renderWidgets(widgets: Widgets)(using Config, mut Canvas): nothing -> {
     widgets foreach widget -> renderWidget widget
 }
 
-proc renderWidget(widget: Widget)(using config: Config, mut canvas: Canvas): nothing -> ???
+proc renderWidget(widget: Widget)(using config: Config, canvas: mut Canvas): nothing -> ???
 
 proc runApp(): nothing -> {
     let mut canvas: Canvas = ???
@@ -109,7 +109,7 @@ proc runApp(): nothing -> {
 ```
 
 Contextual parameters are also used to mark
-[side effects](Procedures.md#side-effects) and for general dependancy injection.
+[side effects](Procedures.md#side-effects) and for general dependency injection.
 
 ```rs
 trait Input   { ??? }
@@ -127,6 +127,10 @@ object Player {
 
     @destructor public proc drop(take sole self)(using Alloc): nothing -> Allocator::destroy(self)
 }
+
+object InputSystem   implements Input   { ??? }
+object PhysicsEngine implements Physics { ??? }
+object MeshRenderer  implements Mesh    { ??? }
 
 @main proc main(): nothing -> {
     given Input   = InputSystem::()
