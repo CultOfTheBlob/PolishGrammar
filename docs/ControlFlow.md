@@ -329,11 +329,11 @@ let overcomplicatedUnion: String | int | Either[Direction, Array[int]] = Right::
 
 overcomplicatedUnion match {
     s: String => @debug(@s"Sonic says: $s"),
-    i: int => @debug(@s"this is bad joke number: $i"),
+    i: int => @debug(@s"this is bad joke number $i"),
     Left(.North) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.East) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.South) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
-    Left(.West) => @debug("if we keep going north we're gonna fall of the edge of the earth"),
+    Left(.East) => @debug("if we keep going east we're gonna fall of the edge of the earth"),
+    Left(.South) => @debug("if we keep going south we're gonna fall of the edge of the earth"),
+    Left(.West) => @debug("if we keep going west we're gonna fall of the edge of the earth"),
     Right(array) => @debug(@s"oooh scary numbers: $array")
 }
 ```
