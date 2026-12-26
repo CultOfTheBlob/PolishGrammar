@@ -71,7 +71,7 @@ by default. A mutable parameter must be denoted explicitly with the `mut`
 keyword.
 
 ```rust
-proc double(mut x: int): nothing -> x *= 2
+proc double(x: mut int): nothing -> x *= 2
 // note that expressions like the body of this procedure return `nothing`
 // `nothing` is similar to the `void` keyword in other languages,
 // except that `nothing` is an actual type
@@ -85,7 +85,7 @@ x == 16 // true
 // and their names could also be given explicitly
 // for example:
 
-proc mutableAdd(mut x: int, mut y: int): nothing -> x = x + y
+proc mutableAdd(x: mut int, y: mut int): nothing -> x = x + y
 
 let mut x := 8
 mutableAdd(x, y = 8)
@@ -214,8 +214,8 @@ let vecThree := add vecOne vecTwo
 The `self` parameter can also be mutable like so:
 impl Vector3 {
     proc double(mut self): Vector3 -> {
-        self.x _= 2
-        self.y_= 2
+        self.x *= 2
+        self.y *= 2
         self.z *= 2
     }
 }
