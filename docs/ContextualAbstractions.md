@@ -76,6 +76,12 @@ proc runApp(): nothing -> {
     }
 
     renderWidgets widgets
+
+    // note that a procedures contextual parameters can also be overridden at its call site like so:
+    renderWidgets widgets(using Config = Config {
+        theme = "Gruvbox",
+        configDir = "~/.config/my_cool_app",
+    })
 }
 ```
 
