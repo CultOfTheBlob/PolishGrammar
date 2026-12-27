@@ -187,9 +187,9 @@ the scope its in.
 A `when` is a compile time version of `if`:
 
 - Each condition must be a constant expression.
-- The statements within a branch do not create a new scope
+- The expressions within a branch do not create a new scope
 - The compiler only checks the code for expression in the first `true` condition
-- `when` statements are allowed at file scope
+- `when` expressions are allowed at file scope
 
 ## Pattern Matching
 
