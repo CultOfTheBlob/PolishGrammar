@@ -110,6 +110,8 @@ proc runApp(): nothing -> {
         configDir = "~/.config/my_cool_app",
     }
 
+    given mut Canvas = canvas
+
     renderWidgets(widgets)
 }
 ```
