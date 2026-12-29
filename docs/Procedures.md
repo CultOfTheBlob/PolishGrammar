@@ -255,10 +255,10 @@ let a := 4
 let b := 8
 let c := 16
 
-a + { b - c } // the expression `b - c` is being passed as the input of `+`
+a + { b * c } // the expression `b * c` is being passed as the input of `+`
 
-a + b - c // this is interpreted as calling `+` on a and passing `b` to it
-          // then calling `-` on the result of that and passing `c` to it
+a + b * c // this is interpreted as calling `+` on a and passing `b` to it
+          // then calling `*` on the result of that and passing `c` to it
 ```
 
 ## Main Procedure
