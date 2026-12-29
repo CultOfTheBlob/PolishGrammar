@@ -95,7 +95,7 @@ to our procedures as a mutable parameter.
 let Canvas :: ???
 
 proc renderWidgets(widgets: Widgets)(using Config, mut Canvas): nothing -> {
-    widgets foreach widget -> renderWidget widget
+    widgets foreach (widget) -> { renderWidget(widget) }
 }
 
 proc renderWidget(widget: Widget)(using config: Config, canvas: mut Canvas): nothing -> ???
@@ -110,7 +110,7 @@ proc runApp(): nothing -> {
         configDir = "~/.config/my_cool_app",
     }
 
-    renderWidgets widgets
+    renderWidgets(widgets)
 }
 ```
 
