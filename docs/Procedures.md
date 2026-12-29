@@ -235,7 +235,7 @@ actually a procedure with a signature like this:
 
 ```rs
 // this procedure is part of the `Add` trait
-proc +[T](self, rhs: T): nothing
+proc +[T](self, rhs: T): nothing -> ???
 
 // which means this is just calling the add procedure of `a` on `b`
 a + b
@@ -243,6 +243,23 @@ a + b
 
 It is important to note that procedures with special names like this **cannot**
 have side effects.
+
+## Passing Expressions to Proedures
+
+Expressions cannot be passed directly to procedures to avoid ambiguities in
+syntax. To pass an expression to a procedures parameter it must be wrapped in
+curly braces.
+
+```rs
+let a := 4
+let b := 8
+let c := 16
+
+a + { b - c } // the expression `b - c` is being passed as the input of `+`
+
+a + b - c // this is interpreted as calling `+` on a and passing `b` to it
+          // then calling `-` on the result of that and passing `c` to it
+```
 
 ## Main Procedure
 
