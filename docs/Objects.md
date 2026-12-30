@@ -38,8 +38,8 @@ object Player {
 }
 // the `@constructor` attribute marks this procedure as the objects constructor
 // its requirements are that the procedure must be named `new`, be public,
-// and that its return type must include an instance of the object in some form
-// so this is valid for example:
+// and that its return type must be the object
+// so this is invalid for example:
 @constructor public proc new(): Maybe[Player] -> ???
 
 // the body of a constructor method might look something like this:
@@ -151,77 +151,3 @@ player.takeDamage(100) // player.state == .Dead
 
 player.moveTo(Vector2 { 20, 10 }) // prints: "Too dead to move!"
 ```
-
-## Mono Objects
-
-Mono objects in Polish are similar to static classes in other languages, their
-functionality is closest to objects defined with the `object` keyword in
-[Scala](https://scala-lang.org/).
-
-```rs
-mono object Game {
-    let public Level :: sum {
-        Tuturial,
-        SwampLevel,
-        FinalBoss,
-    }
-
-    let State :: sum {
-        Played,
-        Paused,
-        Loading: type { level: Level },
-    }
-
-    let mut state := State.Paused
-
-    public proc getLevel(): Maybe[Level] -> state match {
-        .Loading(level) => Some::(level)
-        _ => None
-    }
-
-    public proc printState()(using Io): nothing -> state match {
-        .Played => @debug("Game is playing"),
-        .Paused => @debug("Game is paused"),
-        .Loading(level) => {
-            let level := level match => {
-                .Tuturial => "tutorial",
-                .SwampLevel => "swamp level",
-                .FinalBoss => "final boss"
-            }
-
-            @debug(@s"Game is loading $level")
-        }
-    }
-
-    // the first parameter `mut` is equivalent to passing
-    // `mut self` to a procedure of an object
-    // except since there is only a single instance of a mono object the
-    // `self` keyword can be omitted
-    // this simply allows the procedure to mutate the objects members
-    // and marks it as causing side effects to callers
-    public proc pause(mut): nothing -> state = .Paused
-    public proc play(mut): nothing -> state = .Played
-    public proc load(mut, level: Level): nothing -> state = .Loading { level }
-}
-
-Game::printState() // prints: "Game is paused"
-
-Game::Play()
-Game::printState() // prints: "Game is play"
-
-Game::load(Level.Tutorial)
-Game::printState() // prints: "Game is loading tutorial"
-
-Game::load(Level.SwampLevel)
-Game::printState() // prints: "Game is loading swamp level"
-
-Game::load(Game::Level.FinalBoss)
-Game::printState() // prints: "Game is loading final boss"
-
-Game getLevel // Some(FinalBoss)
-Game::play()
-Game GetLevel // None
-```
-
-Mono objects do not need constructors and destructors as there is only ever a
-single instance of them throughout the programs runtime.
