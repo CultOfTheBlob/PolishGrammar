@@ -343,14 +343,14 @@ Macros can also define other parameters they can take as input the type of these
 parameters can be of any type, however they cannot be expressions.
 
 ```rs
-macro log(expr: nothing, msg: String, level: sum { Info, Warning, Error }): level match {
+macro log(expr: nothing, level: sum { Info, Warning, Error }, msg: String): level match {
     .Info => @code { println("[INFO]: #msg") }
-    .Warning => @code { println("[Warning]: #msg") }
-    .Error => @code { println("[Error]: #msg") }
+    .Warning => @code { println("[WARNING]: #msg") }
+    .Error => @code { println("[ERROR]: #msg") }
 }
 
 @main proc main(): nothing -> {
-    @log("Something terrible has occured", .Error)
+    @log(.Error, "Something terrible has occured")
     // this turns into this:
     println("[ERROR]: Something terrible has occured")
 }
